@@ -4,6 +4,10 @@ export default function Home() {
       <h1>DROPTODAY IS BORN - 9/24/25</h1>
       <h2 className="text-destructive">!!!STOP!!!</h2>
       <p>Site undergoing major construction 🚧</p>
+      <p>Site undergoing major construction 🚧</p> <p>Site undergoing major construction 🚧</p>{' '}
+      <p>Site undergoing major construction 🚧</p> <p>Site undergoing major construction 🚧</p>{' '}
+      <p>Site undergoing major construction 🚧</p> <p>Site undergoing major construction 🚧</p>{' '}
+      <p>Site undergoing major construction 🚧</p>
     </div>
   )
 }

@@ -26,7 +26,7 @@ _DropToday showing today’s new releases._
 
 ## 📄 Status
 
-Ongoing
+Ongoing, 
 
 ## 🔮 Roadmap
 
