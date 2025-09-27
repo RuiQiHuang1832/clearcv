@@ -6,9 +6,8 @@ import type { Metadata } from 'next'
 // import Navigation from '@/components/common/Navigation'
 import './globals.css'
 export const metadata: Metadata = {
-  title: 'DropToday',
-  description:
-    'A minimalist tracker that shows newly released games within the current 24-hour window.',
+  title: 'ClearCV',
+  description: 'Form-driven resume builder with live preview and ATS-friendly exports.',
 }
 
 export default function RootLayout({
