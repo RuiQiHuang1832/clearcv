@@ -7,7 +7,7 @@ export default function Navigation() {
       <Stack justify="between">
         <h2>ClearCV</h2>
         <Stack>
-          <Button variant="outline">Start Building</Button>
+          <Button>Start Building</Button>
           <Theme></Theme>
         </Stack>
       </Stack>
