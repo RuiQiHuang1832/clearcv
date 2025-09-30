@@ -1,7 +1,8 @@
+import Editor from '@/app/editor/Editor'
+import Preview from '@/app/preview/Preview'
 import { notFound } from 'next/navigation'
-
-export default function ResumePage({ params }: { params: { id: string } }) {
-  const { id } = params
+export default async function ResumePage({ params }: { params: { id: string } }) {
+  const { id } = await params
 
   // Example: fetch resume by ID
   // const resume = await getResumeById(id)
@@ -10,9 +11,13 @@ export default function ResumePage({ params }: { params: { id: string } }) {
   if (!id) return notFound()
 
   return (
-    <div>
-      <h1>Resume ID: {id}</h1>
-      <p>This is where the resume details go.</p>
+    <div className="grid grid-cols-[650px_2fr] h-screen px-4 max-w-[97rem] mx-auto ">
+      <div className="mt-20 overflow-y-auto hide-scrollbar ">
+        <Editor />
+      </div>
+      <div className="overflow-y-auto hide-scrollbar">
+        <Preview />
+      </div>
     </div>
   )
 }

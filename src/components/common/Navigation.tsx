@@ -1,13 +1,18 @@
 import Theme from '@/components/common/Theme'
 import { Button } from '@/components/ui/button'
 import { Stack } from '@/components/ui/stack'
+import Link from 'next/link'
 export default function Navigation() {
   return (
     <div className="mt-5">
       <Stack justify="between">
-        <h2>ClearCV</h2>
+        <Link href="/">
+          <h2>ClearCV</h2>
+        </Link>
         <Stack>
-          <Button>Start Building</Button>
+          <Link href="/resumes">
+            <Button>Start Building</Button>
+          </Link>
           <Theme></Theme>
         </Stack>
       </Stack>

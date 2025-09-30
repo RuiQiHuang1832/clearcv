@@ -3,7 +3,6 @@ import { GeistSans } from 'geist/font/sans'
 import type { Metadata } from 'next'
 
 import Footer from '@/components/common/Footer'
-import Navigation from '@/components/common/Navigation'
 import './globals.css'
 export const metadata: Metadata = {
   title: 'ClearCV',
@@ -24,18 +23,16 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={GeistSans.className} suppressHydrationWarning>
-      <body className={`container mx-auto px-4 antialiased`}>
+    <html lang="en" className={`${GeistSans.variable} ${GeistSans.className}`} suppressHydrationWarning>
+      <body className={` antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
-          <div className="min-h-dvh grid grid-rows-[auto_1fr_auto]">
-            <Navigation />
+          <div className="min-h-dvh grid grid-rows-[1fr]">
             <main>{children}</main>
-            <Footer />
           </div>
         </ThemeProvider>
       </body>
