@@ -24,7 +24,7 @@ export default function Profile() {
         </CardAction>
       </CardHeader>
       <CardContent>
-        <div className="bg-muted p-4 rounded-xl">
+        <div className="bg-muted px-4 pt-2  rounded-xl">
           <Ckeditor />
         </div>
       </CardContent>

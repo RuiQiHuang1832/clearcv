@@ -1,56 +1,28 @@
 'use client'
 import { lazy, Suspense, useState } from 'react'
 import { FiEdit3 } from 'react-icons/fi'
-import { IoBriefcase } from 'react-icons/io5'
-import { MdOutlineMail, MdOutlinePinDrop, MdOutlineSmartphone } from 'react-icons/md'
 
+import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
+import { contents } from '@/app/editor/ContentList'
 import Section from '@/app/editor/Section'
 import { Accordion } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Stack } from '@/components/ui/stack'
-import { FaIdCard, FaRegFolderOpen } from 'react-icons/fa6'
-import { IoSchoolSharp } from 'react-icons/io5'
-
+import { MdOutlineMail, MdOutlinePinDrop, MdOutlineSmartphone } from 'react-icons/md'
 // Lazy load, only load when needed (user clicks)
 const componentMap = {
   Profile: lazy(() => import('@/app/editor/contents/Profile')),
   Experience: lazy(() => import('@/app/editor/contents/Experience')),
+  Projects: lazy(() => import('@/app/editor/contents/Projects')),
+  Education: lazy(() => import('@/app/editor/contents/Education')),
+  Skills: lazy(() => import('@/app/editor/contents/Skills')),
 }
-const data = [
-  {
-    section: 'Profile',
-    component: 'Profile',
-    content:
-      'Our flagship product combines cutting-edge technology with sleek design. Built with premium materials, it offers unparalleled performance and reliability.',
-    icon: <FaIdCard />,
-  },
-  {
-    section: 'Professional Experience',
-    component: 'Experience',
-    content:
-      'Our flagship product combines cutting-edge technology with sleek design. Built with premium materials, it offers unparalleled performance and reliability.',
-    icon: <IoBriefcase />,
-  },
-  {
-    section: 'Projects',
-    component: 'Projects',
-    content:
-      'Our flagship product combines cutting-edge technology with sleek design. Built with premium materials, it offers unparalleled performance and reliability.',
-    icon: <FaRegFolderOpen />,
-  },
-  {
-    section: 'Education',
-    component: 'Education',
-    content:
-      'Our flagship product combines cutting-edge technology with sleek design. Built with premium materials, it offers unparalleled performance and reliability.',
-    icon: <IoSchoolSharp />,
-  },
-]
 
 export default function Editor() {
   const [showContentEditor, setShowContentEditor] = useState(false)
   const [currentSection, setCurrentSection] = useState('')
+  const [addedSections, setAddedSections] = useState<string[]>(['Profile'])
 
   const handleSectionClick = (sectionName: string) => {
     setCurrentSection(sectionName)
@@ -60,6 +32,10 @@ export default function Editor() {
   const handleDoneClick = () => {
     setShowContentEditor(false)
     setCurrentSection('')
+  }
+
+  const handleAddSection = (component: string) => {
+    setAddedSections((prev) => [...prev, component])
   }
 
   const ContentEditor = currentSection
@@ -72,7 +48,7 @@ export default function Editor() {
         <Stack>
           <ContentEditor />
           <Card className="w-full">
-            <Button onClick={handleDoneClick} size="lg" className="mx-auto px-20 py-8 text-xl">
+            <Button onClick={handleDoneClick} className="mx-auto">
               Done
             </Button>
           </Card>
@@ -108,16 +84,21 @@ export default function Editor() {
           </Stack>
         </CardContent>
       </Card>
-      <Accordion type="single" collapsible className="w-full space-y-5" defaultValue="item-0">
-        {data.map((item, i) => (
-          <Section
-            onSectionClick={() => handleSectionClick(item.component)}
-            key={item.section}
-            {...item}
-            item={i}
-          />
-        ))}
+      <Accordion type="single" collapsible className="w-full space-y-5">
+        {addedSections.map((sectionName, i) => {
+          const item = contents.find((c) => c.component === sectionName)
+          if (!item) return null
+          return (
+            <Section
+              onSectionClick={() => handleSectionClick(item.component)}
+              key={item.title + i}
+              {...item}
+              item={i}
+            />
+          )
+        })}
       </Accordion>
+      <AddContentBtn onClick={(section) => handleAddSection(section)} />
     </Stack>
   )
 }
