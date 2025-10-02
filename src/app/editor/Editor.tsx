@@ -4,14 +4,19 @@ import { FiEdit3 } from 'react-icons/fi'
 
 import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
 import { contents } from '@/app/editor/ContentList'
+import Main from '@/app/editor/contents/Main'
 import Section from '@/app/editor/Section'
+import AlertD from '@/components/common/AlertDialog'
 import { Accordion } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Stack } from '@/components/ui/stack'
 import { MdOutlineMail, MdOutlinePinDrop, MdOutlineSmartphone } from 'react-icons/md'
-// Lazy load, only load when needed (user clicks)
+import { toast } from 'sonner'
+
+// Lazy load, only load when needed (user clicks), except Main which is the first section and always loaded
 const componentMap = {
+  Main: Main,
   Profile: lazy(() => import('@/app/editor/contents/Profile')),
   Experience: lazy(() => import('@/app/editor/contents/Experience')),
   Projects: lazy(() => import('@/app/editor/contents/Projects')),
@@ -38,6 +43,12 @@ export default function Editor() {
     setAddedSections((prev) => [...prev, component])
   }
 
+  const handleDeleteSection = (component: string) => {
+    setAddedSections((prev) => prev.filter((section) => section !== component))
+    setShowContentEditor(false)
+    toast.info(`${component} block deleted!`, { position: 'top-center' })
+  }
+
   const ContentEditor = currentSection
     ? componentMap[currentSection as keyof typeof componentMap]
     : null
@@ -46,12 +57,21 @@ export default function Editor() {
     return (
       <Suspense fallback={<div>Loading...</div>}>
         <Stack>
-          <ContentEditor />
-          <Card className="w-full">
-            <Button onClick={handleDoneClick} className="mx-auto">
-              Done
-            </Button>
-          </Card>
+          <ContentEditor>
+            <Stack className="w-full" justify="end">
+              <Button onClick={handleDoneClick}>Save</Button>
+              {currentSection !== 'Main' && (
+                <AlertD
+                  btnVariant="destructive"
+                  trigger="Delete"
+                  title="Delete Section"
+                  description="Are you sure you want to delete this section? You can no longer recover this once deleted."
+                  onAction={() => handleDeleteSection(currentSection)}
+                  onActionTitle="Delete"
+                ></AlertD>
+              )}
+            </Stack>
+          </ContentEditor>
         </Stack>
       </Suspense>
     )
@@ -65,7 +85,12 @@ export default function Editor() {
             <p className="text-muted-foreground text-lg">Frontend Developer</p>
           </CardTitle>
           <CardAction>
-            <Button className="!p-5" size="icon" variant="ghost">
+            <Button
+              onClick={() => handleSectionClick('Main')}
+              className="!p-5"
+              size="icon"
+              variant="ghost"
+            >
               <FiEdit3 className="size-5" />
             </Button>
           </CardAction>

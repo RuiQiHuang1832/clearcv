@@ -1,6 +1,7 @@
 import { ThemeProvider } from '@/components/ui/theme-provider'
 import { GeistSans } from 'geist/font/sans'
 import type { Metadata } from 'next'
+import { Toaster } from '@/components/ui/sonner'
 
 import Footer from '@/components/common/Footer'
 import './globals.css'
@@ -23,7 +24,11 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistSans.className}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${GeistSans.variable} ${GeistSans.className}`}
+      suppressHydrationWarning
+    >
       <body className={` antialiased`}>
         <ThemeProvider
           attribute="class"
@@ -34,6 +39,7 @@ export default function RootLayout({
           <div className="min-h-dvh grid grid-rows-[1fr]">
             <main>{children}</main>
           </div>
+          <Toaster richColors />
         </ThemeProvider>
       </body>
     </html>

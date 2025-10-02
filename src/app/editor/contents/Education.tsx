@@ -1,23 +1,19 @@
 import Ckeditor from '@/components/common/Ckeditor'
 import { DatePicker } from '@/components/common/DatePicker'
-import { Button } from '@/components/ui/button'
-import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Stack } from '@/components/ui/stack'
-import { IoMdTrash } from 'react-icons/io'
-export default function Education() {
+import { type ContentProps } from './types'
+
+
+export default function Education({children}: ContentProps) {
   return (
     <Card className="w-full">
       <CardHeader>
         <CardTitle>
           <h3>Edit Entry</h3>
         </CardTitle>
-        <CardAction>
-          <Button variant="outline" size="icon">
-            <IoMdTrash />
-          </Button>
-        </CardAction>
       </CardHeader>
       <CardContent>
         <Stack gap={5} direction="col">
@@ -44,6 +40,7 @@ export default function Education() {
           </Stack>
         </Stack>
       </CardContent>
+      <CardFooter>{children}</CardFooter>
     </Card>
   )
 }
