@@ -5,15 +5,17 @@ import { FiEdit3 } from 'react-icons/fi'
 import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
 import { contents } from '@/app/editor/ContentList'
 import Main from '@/app/editor/contents/Main'
+import { useResume } from '@/app/editor/resume-store'
 import Section from '@/app/editor/Section'
+import { EntryID, SectionID } from '@/app/editor/types'
 import AlertD from '@/components/common/AlertDialog'
 import { Accordion } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Stack } from '@/components/ui/stack'
 import { MdOutlineMail, MdOutlinePinDrop, MdOutlineSmartphone } from 'react-icons/md'
-import { toast } from 'sonner'
 
+import { toast } from 'sonner'
 // Lazy load, only load when needed (user clicks), except Main which is the first section and always loaded
 const componentMap = {
   Main: Main,
@@ -26,31 +28,39 @@ const componentMap = {
 
 export default function Editor() {
   const [showContentEditor, setShowContentEditor] = useState(false)
-  const [currentSection, setCurrentSection] = useState('')
-  const [addedSections, setAddedSections] = useState<string[]>(['Profile'])
+  const [currentComponent, setCurrentComponent] = useState('')
+  const { state, dispatch } = useResume()
 
-  const handleSectionClick = (sectionName: string) => {
-    setCurrentSection(sectionName)
+  const handleEntryClick = (component: string, sectionId: SectionID, entryId: EntryID) => {
+    dispatch({
+      type: 'entry/select',
+      payload: { sectionId, entryId, data: state.entriesById[entryId].data },
+    })
+    setCurrentComponent(component)
     setShowContentEditor(true)
   }
 
   const handleDoneClick = () => {
+    dispatch({
+      type: 'entry/select',
+      payload: { entryId: null, sectionId: null },
+    })
     setShowContentEditor(false)
-    setCurrentSection('')
+    setCurrentComponent('')
   }
 
   const handleAddSection = (component: string) => {
-    setAddedSections((prev) => [...prev, component])
+    dispatch({ type: 'section/add', payload: { component } })
   }
 
-  const handleDeleteSection = (component: string) => {
-    setAddedSections((prev) => prev.filter((section) => section !== component))
+  const handleRemoveEntry = (sectionId: SectionID, entryId: EntryID) => {
+    dispatch({ type: 'entry/remove', payload: { sectionId, entryId } })
     setShowContentEditor(false)
-    toast.info(`${component} block deleted!`, { position: 'top-center' })
+    toast.info(`An entry has been deleted!`, { position: 'top-center' })
   }
 
-  const ContentEditor = currentSection
-    ? componentMap[currentSection as keyof typeof componentMap]
+  const ContentEditor = currentComponent
+    ? componentMap[currentComponent as keyof typeof componentMap]
     : null
 
   if (showContentEditor && ContentEditor) {
@@ -59,14 +69,17 @@ export default function Editor() {
         <Stack>
           <ContentEditor>
             <Stack className="w-full" justify="end">
-              <Button onClick={handleDoneClick}>Save</Button>
-              {currentSection !== 'Main' && (
+              <Button variant="outline" onClick={handleDoneClick}>
+                Save
+              </Button>
+              {currentComponent !== 'Main' && (
                 <AlertD
-                  btnVariant="destructive"
                   trigger="Delete"
-                  title="Delete Section"
-                  description="Are you sure you want to delete this section? You can no longer recover this once deleted."
-                  onAction={() => handleDeleteSection(currentSection)}
+                  title="Delete Entry"
+                  description="Are you sure you want to delete this entry? You can no longer recover this once deleted."
+                  onAction={() =>
+                    handleRemoveEntry(state.selectedSectionId!, state.selectedEntryId!)
+                  }
                   onActionTitle="Delete"
                 ></AlertD>
               )}
@@ -86,7 +99,7 @@ export default function Editor() {
           </CardTitle>
           <CardAction>
             <Button
-              onClick={() => handleSectionClick('Main')}
+              onClick={() => handleEntryClick('Main', 'main', 'main')}
               className="!p-5"
               size="icon"
               variant="ghost"
@@ -110,20 +123,23 @@ export default function Editor() {
         </CardContent>
       </Card>
       <Accordion type="single" collapsible className="w-full space-y-5">
-        {addedSections.map((sectionName, i) => {
-          const item = contents.find((c) => c.component === sectionName)
+        {state.sectionOrder.map((sectionID) => {
+          const section = state.sectionsById[sectionID]
+          const item = contents.find((c) => c.component === section.component)
           if (!item) return null
           return (
             <Section
-              onSectionClick={() => handleSectionClick(item.component)}
-              key={item.title + i}
+              onEntryClick={(sectionId, entryId) =>
+                handleEntryClick(item.component, sectionId, entryId)
+              }
+              key={sectionID}
               {...item}
-              item={i}
+              sectionId={sectionID}
             />
           )
         })}
       </Accordion>
-      <AddContentBtn onClick={(section) => handleAddSection(section)} />
+      <AddContentBtn onClick={(c) => handleAddSection(c)} />
     </Stack>
   )
 }
