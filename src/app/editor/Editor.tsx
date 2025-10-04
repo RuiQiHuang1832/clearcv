@@ -1,10 +1,9 @@
 'use client'
-import { lazy, Suspense, useState } from 'react'
+import {  Suspense, useState } from 'react'
 import { FiEdit3 } from 'react-icons/fi'
 
 import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
 import { contents } from '@/app/editor/ContentList'
-import Main from '@/app/editor/contents/Main'
 import { useResume } from '@/app/editor/resume-store'
 import Section from '@/app/editor/Section'
 import { EntryID, SectionID } from '@/app/editor/types'
@@ -14,17 +13,9 @@ import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Stack } from '@/components/ui/stack'
 import { MdOutlineMail, MdOutlinePinDrop, MdOutlineSmartphone } from 'react-icons/md'
-
+import { componentMap } from '@/app/editor/ContentList'
 import { toast } from 'sonner'
-// Lazy load, only load when needed (user clicks), except Main which is the first section and always loaded
-const componentMap = {
-  Main: Main,
-  Profile: lazy(() => import('@/app/editor/contents/Profile')),
-  Experience: lazy(() => import('@/app/editor/contents/Experience')),
-  Projects: lazy(() => import('@/app/editor/contents/Projects')),
-  Education: lazy(() => import('@/app/editor/contents/Education')),
-  Skills: lazy(() => import('@/app/editor/contents/Skills')),
-}
+
 
 export default function Editor() {
   const [showContentEditor, setShowContentEditor] = useState(false)

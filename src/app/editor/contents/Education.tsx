@@ -6,8 +6,7 @@ import { Label } from '@/components/ui/label'
 import { Stack } from '@/components/ui/stack'
 import { type ContentProps } from './types'
 
-
-export default function Education({children}: ContentProps) {
+export default function Education({ children }: ContentProps) {
   return (
     <Card className="w-full">
       <CardHeader>

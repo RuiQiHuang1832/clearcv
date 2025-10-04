@@ -24,17 +24,15 @@ export function AddContentBtn({ onClick }: AddContentBtnProps) {
       </DialogTrigger>
       <DialogContent className="sm:max-w-[calc(100%-3rem)] 2xl:max-w-[1500px]">
         <DialogHeader>
-          <DialogTitle>Add Content Block</DialogTitle>
-          <DialogDescription>
-            Choose a content block to insert.
-          </DialogDescription>
+          <DialogTitle className="text-2xl">Add Content Block</DialogTitle>
+          <DialogDescription>Choose a content block to insert.</DialogDescription>
         </DialogHeader>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 auto-rows-[1fr]">
           {contents.map((content) => (
             <DialogClose asChild key={content.title}>
               <Card
                 onClick={() => onClick(content.component)}
-                className="gap-3 w-full cursor-pointer hover:bg-accent hover:text-accent-foreground"
+                className="gap-3 w-full cursor-pointer hover:bg-accent hover:text-accent-foreground "
               >
                 <CardHeader>
                   <CardTitle className="">
