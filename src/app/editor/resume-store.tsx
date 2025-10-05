@@ -1,152 +1,172 @@
 'use client'
-import { EntryID, ResumeState, SectionID } from '@/app/editor/types'
+import {
+  type BlockID,
+  type Entry,
+  type EntryID,
+  EntryType,
+  type ResumeState,
+} from '@/app/editor/types'
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
 
 const STORAGE_KEY = 'clearcv-state-v1'
 
 type Action =
-  | { type: 'section/add'; payload: { id?: SectionID; component: string } }
-  | { type: 'section/remove'; payload: { sectionId: SectionID } }
-  | { type: 'section/select'; payload: { sectionId: SectionID; entryId: EntryID } }
+  | { type: 'block/add'; payload: { id?: BlockID; component: string } }
+  | { type: 'block/remove'; payload: { blockId: BlockID } }
+  | { type: 'block/select'; payload: { blockId: BlockID; entryId: EntryID } }
   | {
       type: 'entry/add'
-      payload: { sectionId: SectionID; entryId?: EntryID; data: Record<string, unknown> }
+      payload: { blockId: BlockID; entryId?: EntryID; component: EntryType }
     }
+  | { type: 'entry/remove'; payload: { blockId: BlockID; entryId: EntryID } }
   | {
       type: 'entry/select'
       payload: {
-        sectionId: SectionID | null
+        blockId: BlockID | null
         entryId: EntryID | null
         data?: Record<string, unknown>
       }
     }
-  | { type: 'entry/remove'; payload: { sectionId: SectionID; entryId: EntryID } }
+  | { type: 'entry/update'; payload: { entryId: string; changes: Partial<Entry> } }
 
 // Simple unique ID generator
 const makeId = (): string => crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
 
-const defaultSectionId = 'main'
+const defaultBlockId = 'main'
 
 const initialState: ResumeState = {
-  sectionsById: {
+  blocksById: {
     main: {
-      id: defaultSectionId,
+      id: defaultBlockId,
       component: 'Main',
-      entryIds: [defaultSectionId],
+      entryIds: [defaultBlockId],
     },
   },
   entriesById: {
-    main: { id: defaultSectionId, data: {} },
+    main: { id: defaultBlockId, blockId: defaultBlockId, type: 'Main', data: {} },
   },
-  sectionOrder: [defaultSectionId],
+  blockOrder: [defaultBlockId],
   selectedEntryId: null,
-  selectedSectionId: null,
+  selectedBlockId: null,
 }
-
+// Reducer function to handle state changes
 function reducer(state: ResumeState, action: Action): ResumeState {
   switch (action.type) {
-    case 'section/add': {
+    case 'block/add': {
       const id = action.payload.id ?? makeId() // generate if not provided
-      if (state.sectionsById[id]) return state // no-op if already exists
+      if (state.blocksById[id]) return state // no-op if already exists
       return {
         ...state,
-        sectionsById: {
-          ...state.sectionsById,
+        blocksById: {
+          ...state.blocksById,
           [id]: {
             id,
             component: action.payload.component,
             entryIds: [],
           },
         },
-        sectionOrder: [...state.sectionOrder, id],
+        blockOrder: [...state.blockOrder, id],
       }
     }
-    case 'section/remove': {
-      const { sectionId } = action.payload
-      const section = state.sectionsById[sectionId]
-      if (!section || sectionId === 'main') return state
+    case 'block/remove': {
+      const { blockId } = action.payload
+      const block = state.blocksById[blockId]
+      if (!block || blockId === 'main') return state
 
-      // remove entries belonging to this section
+      // remove entries belonging to this block
       const newEntries = { ...state.entriesById }
-      for (const eid of section.entryIds) delete newEntries[eid]
+      for (const eid of block.entryIds) delete newEntries[eid]
       // [keyToRemove, ...rest] = obj;
       // Then you can use rest which will be the original object without the keyToRemove
-      const { [sectionId]: _, ...restSections } = state.sectionsById
+      const { [blockId]: _, ...restBlocks } = state.blocksById
 
       return {
         ...state,
-        sectionsById: restSections,
+        blocksById: restBlocks,
         entriesById: newEntries,
-        sectionOrder: state.sectionOrder.filter((id) => id !== sectionId),
+        blockOrder: state.blockOrder.filter((id) => id !== blockId),
         selectedEntryId:
-          state.selectedEntryId && section.entryIds.includes(state.selectedEntryId)
+          state.selectedEntryId && block.entryIds.includes(state.selectedEntryId)
             ? null
             : state.selectedEntryId,
       }
     }
     case 'entry/add': {
       const id = action.payload.entryId ?? makeId() // generate if not provided
-      const { sectionId } = action.payload
-      const section = state.sectionsById[sectionId]
+      const { blockId, component } = action.payload
+      const block = state.blocksById[blockId]
       if (state.entriesById[id]) return state // no-op if already exists
       return {
         ...state,
-        sectionsById: {
-          ...state.sectionsById,
-          [sectionId]: {
-            ...section,
-            entryIds: [...section.entryIds, id],
+        blocksById: {
+          ...state.blocksById,
+          [blockId]: {
+            ...block,
+            entryIds: [...block.entryIds, id],
           },
         },
         entriesById: {
           ...state.entriesById,
           [id]: {
             id,
-            data: action.payload.data,
+            blockId,
+            type: component,
+            data: {},
           },
         },
       }
     }
     case 'entry/select': {
-      const { entryId, sectionId } = action.payload
+      const { entryId, blockId } = action.payload
 
       return {
         ...state,
         selectedEntryId: entryId,
-        selectedSectionId: sectionId,
+        selectedBlockId: blockId,
       }
     }
     case 'entry/remove': {
-      const { sectionId, entryId } = action.payload
-      const section = state.sectionsById[sectionId]
-      if (!section) return state
+      const { blockId, entryId } = action.payload
+      const block = state.blocksById[blockId]
+      if (!block) return state
 
-      // remove entries belonging to this section
+      // remove entries belonging to this block
       const { [entryId]: _, ...restEntries } = state.entriesById
 
       return {
         ...state,
-        sectionsById: {
-          ...state.sectionsById,
-          [sectionId]: {
-            ...section,
-            entryIds: section.entryIds.filter((id) => id !== action.payload.entryId),
+        blocksById: {
+          ...state.blocksById,
+          [blockId]: {
+            ...block,
+            entryIds: block.entryIds.filter((id) => id !== action.payload.entryId),
           },
         },
         entriesById: restEntries,
         selectedEntryId: null,
-        selectedSectionId: null,
+        selectedBlockId: null,
+      }
+    }
+    case 'entry/update': {
+      const { entryId, changes } = action.payload
+      return {
+        ...state,
+        entriesById: {
+          ...state.entriesById,
+          [entryId]: { ...state.entriesById[entryId], ...changes },
+        },
       }
     }
     default:
       return state
   }
 }
-
+// Create context
 const ResumeCtx = createContext<{ state: ResumeState; dispatch: React.Dispatch<Action> } | null>(
   null
 )
 
+// Provider component
 export function ResumeProvider({ children }: { children: React.ReactNode }) {
   const [state, dispatch] = useReducer(reducer, initialState, (base) => {
     try {
@@ -165,6 +185,7 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
   return <ResumeCtx.Provider value={value}>{children}</ResumeCtx.Provider>
 }
 
+// Custom hook to use the resume context
 export function useResume() {
   const ctx = useContext(ResumeCtx)
   if (!ctx) throw new Error('useResume must be used within <ResumeProvider>')

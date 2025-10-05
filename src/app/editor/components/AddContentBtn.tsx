@@ -11,9 +11,9 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { Stack } from '@/components/ui/stack'
-
+import { type EntryType } from '../types'
 interface AddContentBtnProps {
-  onClick: (content: string) => void
+  onClick: (component: EntryType) => void
 }
 
 export function AddContentBtn({ onClick }: AddContentBtnProps) {
@@ -35,8 +35,8 @@ export function AddContentBtn({ onClick }: AddContentBtnProps) {
                 className="gap-3 w-full cursor-pointer hover:bg-accent hover:text-accent-foreground "
               >
                 <CardHeader>
-                  <CardTitle className="">
-                    <Stack gap={2} className="">
+                  <CardTitle>
+                    <Stack gap={2}>
                       {content.icon}
                       {content.title}
                     </Stack>

@@ -1,13 +1,19 @@
+import { useResume } from '@/app/editor/resume-store'
+import { type Entry, type EntryOf } from '@/app/editor/types'
 import Ckeditor from '@/components/common/Ckeditor'
 import { DatePicker } from '@/components/common/DatePicker'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Stack } from '@/components/ui/stack'
-import { CardFooter } from '@/components/ui/card'
 import { type ContentProps } from './types'
 
-export default function Projects({ children }: ContentProps) {
+export default function Projects({ children, entryId }: ContentProps) {
+
+  const { state, dispatch } = useResume()
+  const update = (changes: Partial<Entry>) =>
+    dispatch({ type: 'entry/update', payload: { entryId, changes } })
+
   return (
     <Card className="w-full">
       <CardHeader>
@@ -19,7 +25,12 @@ export default function Projects({ children }: ContentProps) {
         <Stack gap={5} direction="col">
           <Stack className="w-full" gap={3}>
             <Label htmlFor="title">Project Title</Label>
-            <Input placeholder="Enter your project title" id="title" />
+            <Input
+              value={(state.entriesById[entryId] as EntryOf<'Projects'>).data.title || ''}
+              onChange={(e) => update({ data: { title: e.target.value } })}
+              placeholder="Enter your project title"
+              id="title"
+            />
           </Stack>
 
           <Stack className="w-full" gap={3}>

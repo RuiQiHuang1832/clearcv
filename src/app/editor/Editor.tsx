@@ -1,31 +1,33 @@
 'use client'
-import {  Suspense, useState } from 'react'
+import { Suspense, useState } from 'react'
 import { FiEdit3 } from 'react-icons/fi'
 
+import Block from '@/app/editor/Block'
 import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
-import { contents } from '@/app/editor/ContentList'
+import { componentMap, contents } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
-import Section from '@/app/editor/Section'
-import { EntryID, SectionID } from '@/app/editor/types'
+import { type BlockID, type EntryID, type EntryType } from '@/app/editor/types'
 import AlertD from '@/components/common/AlertDialog'
 import { Accordion } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Stack } from '@/components/ui/stack'
 import { MdOutlineMail, MdOutlinePinDrop, MdOutlineSmartphone } from 'react-icons/md'
-import { componentMap } from '@/app/editor/ContentList'
 import { toast } from 'sonner'
-
 
 export default function Editor() {
   const [showContentEditor, setShowContentEditor] = useState(false)
-  const [currentComponent, setCurrentComponent] = useState('')
+  const [currentComponent, setCurrentComponent] = useState<EntryType>('')
   const { state, dispatch } = useResume()
 
-  const handleEntryClick = (component: string, sectionId: SectionID, entryId: EntryID) => {
+  const handleEntryClick = (component: EntryType, blockId: BlockID, entryId: EntryID) => {
     dispatch({
       type: 'entry/select',
-      payload: { sectionId, entryId, data: state.entriesById[entryId].data },
+      payload: {
+        blockId,
+        entryId,
+        data: { id: entryId, blockId, type: component },
+      },
     })
     setCurrentComponent(component)
     setShowContentEditor(true)
@@ -34,18 +36,18 @@ export default function Editor() {
   const handleDoneClick = () => {
     dispatch({
       type: 'entry/select',
-      payload: { entryId: null, sectionId: null },
+      payload: { entryId: null, blockId: null },
     })
     setShowContentEditor(false)
     setCurrentComponent('')
   }
 
-  const handleAddSection = (component: string) => {
-    dispatch({ type: 'section/add', payload: { component } })
+  const handleAddBlock = (component: EntryType) => {
+    dispatch({ type: 'block/add', payload: { component } })
   }
 
-  const handleRemoveEntry = (sectionId: SectionID, entryId: EntryID) => {
-    dispatch({ type: 'entry/remove', payload: { sectionId, entryId } })
+  const handleRemoveEntry = (blockId: BlockID, entryId: EntryID) => {
+    dispatch({ type: 'entry/remove', payload: { blockId, entryId } })
     setShowContentEditor(false)
     toast.info(`An entry has been deleted!`, { position: 'top-center' })
   }
@@ -58,7 +60,7 @@ export default function Editor() {
     return (
       <Suspense fallback={<div>Loading...</div>}>
         <Stack>
-          <ContentEditor>
+          <ContentEditor entryId={state.selectedEntryId!}>
             <Stack className="w-full" justify="end">
               <Button variant="outline" onClick={handleDoneClick}>
                 Save
@@ -68,9 +70,7 @@ export default function Editor() {
                   trigger="Delete"
                   title="Delete Entry"
                   description="Are you sure you want to delete this entry? You can no longer recover this once deleted."
-                  onAction={() =>
-                    handleRemoveEntry(state.selectedSectionId!, state.selectedEntryId!)
-                  }
+                  onAction={() => handleRemoveEntry(state.selectedBlockId!, state.selectedEntryId!)}
                   onActionTitle="Delete"
                 ></AlertD>
               )}
@@ -114,23 +114,23 @@ export default function Editor() {
         </CardContent>
       </Card>
       <Accordion type="single" collapsible className="w-full space-y-5">
-        {state.sectionOrder.map((sectionID) => {
-          const section = state.sectionsById[sectionID]
-          const item = contents.find((c) => c.component === section.component)
+        {state.blockOrder.map((blockId) => {
+          const block = state.blocksById[blockId]
+          const item = contents.find((c) => c.component === block.component)
           if (!item) return null
           return (
-            <Section
-              onEntryClick={(sectionId, entryId) =>
-                handleEntryClick(item.component, sectionId, entryId)
+            <Block
+              onEntryClick={(blockId, entryId) =>
+                handleEntryClick(item.component, blockId, entryId)
               }
-              key={sectionID}
+              key={blockId}
+              blockId={blockId}
               {...item}
-              sectionId={sectionID}
             />
           )
         })}
       </Accordion>
-      <AddContentBtn onClick={(c) => handleAddSection(c)} />
+      <AddContentBtn onClick={(c) => handleAddBlock(c)} />
     </Stack>
   )
 }

@@ -3,7 +3,6 @@ import { GeistSans } from 'geist/font/sans'
 import type { Metadata } from 'next'
 import { Toaster } from '@/components/ui/sonner'
 
-import Footer from '@/components/common/Footer'
 import './globals.css'
 export const metadata: Metadata = {
   title: 'ClearCV',

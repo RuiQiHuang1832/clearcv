@@ -6,8 +6,16 @@ import { IoBriefcase, IoSchoolSharp } from 'react-icons/io5'
 import { FaTrophy } from 'react-icons/fa'
 import { MdInterests } from 'react-icons/md'
 import { RiBook2Fill, RiBrainFill, RiTranslate2, RiUserStarFill } from 'react-icons/ri'
+import { type EntryType } from '@/app/editor/types'
 
-export const contents = [
+type Content = {
+  title: string
+  component: EntryType
+  icon: React.ReactNode
+  info: string
+}
+
+export const contents: Content[] = [
   {
     title: 'Profile',
     component: 'Profile',
@@ -40,7 +48,7 @@ export const contents = [
   },
   {
     title: 'Languages',
-    component: 'Language',
+    component: 'Languages',
     icon: <RiTranslate2 />,
     info: 'You speak more than one language? Make sure to list them here.',
   },
@@ -70,7 +78,7 @@ export const contents = [
   },
 ]
 
-// Lazy load, only load when needed (user clicks), except Main which is the first section and always loaded
+// Lazy load, only load when needed (user clicks), except Main which is the first block and always loaded
 export const componentMap = {
   Main: Main,
   Profile: lazy(() => import('@/app/editor/contents/Profile')),
