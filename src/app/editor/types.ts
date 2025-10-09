@@ -1,3 +1,5 @@
+
+import { type AdditionalFieldId } from "@/app/editor/data/fields"
 // Remove later
 /* eslint-disable @typescript-eslint/no-empty-object-type */
 export type BlockID = string
@@ -23,66 +25,83 @@ export interface ResumeState {
   blockOrder: BlockID[] // overall order of blocks
   selectedEntryId?: EntryID | null // which entry is “open” in the editor
   selectedBlockId?: BlockID | null // which block is “open” in the editor
+  additionalFields?: AdditionalFieldId[] // list of additional fields added by user
 }
 
 export type EntryData =
+  | ({ type: 'Profile' } & {
+      data: {
+        description?: string
+      }
+    })
   | ({ type: 'Projects' } & {
       data: {
         title?: string
         subtitle?: string
-        startDate?: string
-        endDate?: string
-        description?: string // HTML/markdown from CKEditor
+        startDate?: Date | undefined
+        endDate?: Date | undefined
+        description?: string
       }
     })
   | ({ type: 'Main' } & {
       data: {
-        fName?: string
+        name?: string
         title?: string
         email?: string
         phone?: string
         location?: string
+        website?: string
+        linkedin?: string
+        visaStatus?: string
+        maritalStatus?: string
+        portfolio?: string
+        twitter?: string
+        blog?: string
+        github?: string
       }
     })
   | ({ type: '' } & {
       data: {}
-      // Empty entry type for new blocks before an entry is added
     })
   | ({ type: 'Education' } & {
-      data: {}
-      // Empty entry type for new blocks before an entry is added
+      data: {
+        title?: string
+        subtitle?: string
+        startDate?: Date | undefined
+        endDate?: Date | undefined
+        description?: string
+      }
     })
   | ({ type: 'Experience' } & {
-      data: {}
-      // Empty entry type for new blocks before an entry is added
+      data: {
+        title?: string
+        employer?: string
+        startDate?: Date | undefined
+        endDate?: Date | undefined
+        location?: string
+        description?: string
+      }
     })
   | ({ type: 'Skills' } & {
-      data: {}
-      // Empty entry type for new blocks before an entry is added
+      data: {
+        skill?: string
+        description?: string
+      }
     })
   | ({ type: 'Courses' } & {
       data: {}
-      // Empty entry type for new blocks before an entry is added
-    })
-  | ({ type: 'Profile' } & {
-      data: {}
-      // Empty entry type for new blocks before an entry is added
     })
   | ({ type: 'Awards' } & {
       data: {}
-      // Empty entry type for new blocks before an entry is added
     })
   | ({ type: 'Languages' } & {
       data: {}
-      // Empty entry type for new blocks before an entry is added
     })
   | ({ type: 'Interests' } & {
       data: {}
-      // Empty entry type for new blocks before an entry is added
     })
   | ({ type: 'References' } & {
       data: {}
-      // Empty entry type for new blocks before an entry is added
     })
 
 // ...other block types

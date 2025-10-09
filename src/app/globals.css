@@ -195,6 +195,13 @@
   --ck-border-radius: calc(var(--radius) + 4px) !important;
   --ck-focus-ring: none !important;
   --ck-inner-shadow: none !important;
+  /* --ck-spacing-standard: 1.2rem !important; */
+}
+/* Restores proper bullet point visibility in the editor */
+.ck-content ol,
+.ck-content ul {
+  padding-left: 1rem;
+  line-height: calc(var(--spacing) * 7);
 }
 
 .ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {

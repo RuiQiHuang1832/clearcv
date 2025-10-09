@@ -10,12 +10,13 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover
 
 interface DatePickerProps {
   label: string
+  value: Date | undefined
+  onChange?: (date: Date | undefined) => void
 }
 
-export function DatePicker({ label }: DatePickerProps) {
+export function DatePicker({ label, value, onChange }: DatePickerProps) {
   const [open, setOpen] = React.useState(false)
-  const [date, setDate] = React.useState<Date | undefined>(undefined)
-
+  const [date, setDate] = React.useState<Date | undefined>(value)
   return (
     <div className="flex flex-col gap-3 flex-grow-1">
       <Label htmlFor="date" className="px-1">
@@ -24,7 +25,7 @@ export function DatePicker({ label }: DatePickerProps) {
       <Popover open={open} onOpenChange={setOpen}>
         <PopoverTrigger asChild>
           <Button variant="outline" id="date" className="w-full justify-between font-normal">
-            {date ? date.toLocaleDateString() : 'Select date'}
+            {value ? value.toLocaleDateString() : 'Select date'}
             <ChevronDownIcon />
           </Button>
         </PopoverTrigger>
@@ -33,8 +34,11 @@ export function DatePicker({ label }: DatePickerProps) {
             mode="single"
             selected={date}
             captionLayout="dropdown"
+            startMonth={new Date(1900, 0)}
+            endMonth={new Date(2100, 11)}
             onSelect={(date) => {
               setDate(date)
+              onChange?.(date)
               setOpen(false)
             }}
           />

@@ -1,10 +1,10 @@
 import { type Field } from '@/app/editor/contents/types'
 
 export const requiredFields: Field[] = [
-  { label: 'Full Name', id: 'full-name', placeholder: 'Enter your full name', required: true },
+  { label: 'Full Name', id: 'name', placeholder: 'Enter your full name', required: true },
   {
     label: 'Professional Title',
-    id: 'professional-title',
+    id: 'title',
     placeholder: 'Enter your professional title',
     required: true,
   },
@@ -47,4 +47,7 @@ export const additionalFields: Field[] = [
     required: false,
   },
   { label: 'Blog', id: 'blog', placeholder: 'Enter your personal blog URL', required: false },
-]
+] as const
+
+
+export type AdditionalFieldId = (typeof additionalFields)[number]['id']

@@ -20,8 +20,10 @@ import 'ckeditor5/ckeditor5.css'
 const LICENSE_KEY = 'GPL' // or <YOUR_LICENSE_KEY>.
 interface CkeditorProps {
   placeholder?: string
+  value?: string
+  onChange?: (data: string) => void
 }
-export default function Ckeditor({ placeholder }: CkeditorProps) {
+export default function Ckeditor({ placeholder, value, onChange }: CkeditorProps) {
   const editorContainerRef = useRef(null)
   const editorRef = useRef(null)
   const [isLayoutReady, setIsLayoutReady] = useState(false)
@@ -92,7 +94,14 @@ export default function Ckeditor({ placeholder }: CkeditorProps) {
       >
         <div className="editor-container__editor">
           <div ref={editorRef}>
-            {editorConfig && <CKEditor editor={ClassicEditor} config={editorConfig} />}
+            {editorConfig && (
+              <CKEditor
+                editor={ClassicEditor}
+                config={editorConfig}
+                data={value}
+                onChange={(event, editor) => onChange?.(editor.getData())}
+              />
+            )}
           </div>
         </div>
       </div>

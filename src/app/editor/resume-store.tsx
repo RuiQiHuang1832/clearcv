@@ -1,4 +1,5 @@
 'use client'
+import { type AdditionalFieldId } from '@/app/editor/data/fields'
 import {
   type BlockID,
   type Entry,
@@ -28,6 +29,8 @@ type Action =
       }
     }
   | { type: 'entry/update'; payload: { entryId: string; changes: Partial<Entry> } }
+  | { type: 'main/addField'; payload: { fieldId: AdditionalFieldId } }
+  | { type: 'main/removeField'; payload: { fieldId: AdditionalFieldId } }
 
 // Simple unique ID generator
 const makeId = (): string => crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
@@ -48,6 +51,7 @@ const initialState: ResumeState = {
   blockOrder: [defaultBlockId],
   selectedEntryId: null,
   selectedBlockId: null,
+  additionalFields: [],
 }
 // Reducer function to handle state changes
 function reducer(state: ResumeState, action: Action): ResumeState {
@@ -153,8 +157,23 @@ function reducer(state: ResumeState, action: Action): ResumeState {
         ...state,
         entriesById: {
           ...state.entriesById,
-          [entryId]: { ...state.entriesById[entryId], ...changes },
+          [entryId]: { ...state.entriesById[entryId], ...changes } as Entry,
         },
+      }
+    }
+    case 'main/addField': {
+      const { fieldId } = action.payload
+      if (state.additionalFields?.includes(fieldId)) return state
+      return {
+        ...state,
+        additionalFields: [...(state.additionalFields ?? []), fieldId],
+      }
+    }
+    case 'main/removeField': {
+      const { fieldId } = action.payload
+      return {
+        ...state,
+        additionalFields: [...(state.additionalFields ?? []).filter((id) => id !== fieldId)],
       }
     }
     default:

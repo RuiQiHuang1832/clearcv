@@ -6,7 +6,7 @@ import Block from '@/app/editor/Block'
 import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
 import { componentMap, contents } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
-import { type BlockID, type EntryID, type EntryType } from '@/app/editor/types'
+import { Entry, EntryOf, type BlockID, type EntryID, type EntryType } from '@/app/editor/types'
 import AlertD from '@/components/common/AlertDialog'
 import { Accordion } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
@@ -33,7 +33,8 @@ export default function Editor() {
     setShowContentEditor(true)
   }
 
-  const handleDoneClick = () => {
+  const handleSave = (changes: Partial<Entry>) => {
+    dispatch({ type: 'entry/update', payload: { entryId: state.selectedEntryId!, changes } })
     dispatch({
       type: 'entry/select',
       payload: { entryId: null, blockId: null },
@@ -55,14 +56,14 @@ export default function Editor() {
   const ContentEditor = currentComponent
     ? componentMap[currentComponent as keyof typeof componentMap]
     : null
-
+  const main = state.entriesById['main']?.data as EntryOf<'Main'>['data']
   if (showContentEditor && ContentEditor) {
     return (
       <Suspense fallback={<div>Loading...</div>}>
         <Stack>
-          <ContentEditor entryId={state.selectedEntryId!}>
-            <Stack className="w-full" justify="end">
-              <Button variant="outline" onClick={handleDoneClick}>
+          <ContentEditor entryId={state.selectedEntryId!} onSubmit={handleSave}>
+            <Stack className="w-full mt-5" justify="end">
+              <Button type="submit" variant="outline">
                 Save
               </Button>
               {currentComponent !== 'Main' && (
@@ -85,8 +86,8 @@ export default function Editor() {
       <Card className="gap-3 w-full">
         <CardHeader>
           <CardTitle className="">
-            <div className="p-0 text-xl">Ben Huang</div>
-            <p className="text-muted-foreground text-lg">Frontend Developer</p>
+            <div className="p-0 text-xl">{main?.name || 'Your Name'}</div>
+            <p className="text-muted-foreground text-lg">{main?.title || 'Title'}</p>
           </CardTitle>
           <CardAction>
             <Button
@@ -102,13 +103,16 @@ export default function Editor() {
         <CardContent>
           <Stack align="start" direction="col">
             <Stack gap={2}>
-              <MdOutlineMail size="1.2rem"></MdOutlineMail>huangben32@gmail.com
+              <MdOutlineMail size="1.2rem"></MdOutlineMail>
+              {main?.email || 'Email'}
             </Stack>
             <Stack gap={2}>
-              <MdOutlineSmartphone size="1.2rem"></MdOutlineSmartphone>5105002295
+              <MdOutlineSmartphone size="1.2rem"></MdOutlineSmartphone>
+              {main?.phone || 'Phone'}
             </Stack>
             <Stack gap={2}>
-              <MdOutlinePinDrop size="1.2rem"></MdOutlinePinDrop>Oakland, California
+              <MdOutlinePinDrop size="1.2rem"></MdOutlinePinDrop>
+              {main?.location || 'Location'}
             </Stack>
           </Stack>
         </CardContent>
