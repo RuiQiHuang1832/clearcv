@@ -1,12 +1,11 @@
 import Ckeditor from '@/components/common/Ckeditor'
-import { DatePicker } from '@/components/common/DatePicker'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Stack } from '@/components/ui/stack'
 import { type ContentProps } from './types'
 
-export default function Courses({children}: ContentProps) {
+export default function Courses({ children }: ContentProps) {
   return (
     <Card className="w-full">
       <CardHeader>
@@ -27,8 +26,8 @@ export default function Courses({children}: ContentProps) {
           </Stack>
 
           <Stack className="w-full">
-            <DatePicker label="Start Date" />
-            <DatePicker label="End Date" />
+            {/* <DatePicker label="Start Date" />
+            <DatePicker label="End Date" /> */}
             <Stack className="w-fit" gap={3}>
               <Label htmlFor="location">Location</Label>
               <Input placeholder="City, Country" id="location" />

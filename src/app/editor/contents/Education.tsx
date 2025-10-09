@@ -40,7 +40,7 @@ export default function Education({ children, entryId, onSubmit }: ContentProps)
               <Input
                 value={form.subtitle || ''}
                 onChange={handleChange}
-                placeholder="Enter your project's subtitle"
+                placeholder="Enter your subtitle"
                 id="subtitle"
               />
             </Stack>
@@ -61,7 +61,7 @@ export default function Education({ children, entryId, onSubmit }: ContentProps)
               <Label htmlFor="description">Description</Label>
               <div id="description" className="bg-muted px-4 pt-2 rounded-xl w-full">
                 <Ckeditor
-                  placeholder="Describe your project"
+                  placeholder="Add details about your education"
                   value={form.description || ''}
                   onChange={(value) => setForm({ ...form, description: value })}
                 />

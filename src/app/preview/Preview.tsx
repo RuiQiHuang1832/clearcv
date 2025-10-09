@@ -1,3 +1,9 @@
+import { Paper } from "@/app/preview/Paper"
+
 export default function Preview() {
-  return <div className="border">Preview</div>
+  return (
+    <Paper>
+      <div className="border">Preview</div>
+    </Paper>
+  )
 }

@@ -5,7 +5,7 @@ import AlertD from '@/components/common/AlertDialog'
 import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Stack } from '@/components/ui/stack'
-import { type EntryID, type EntryType, type BlockID } from './types'
+import { type BlockID, type EntryID, type EntryType } from './types'
 
 interface ContentProps {
   blockId: string
@@ -17,18 +17,46 @@ interface ContentProps {
 
 export default function Block({ blockId, title, icon, onEntryClick, component }: ContentProps) {
   const { state, dispatch } = useResume()
+
+  function renderEntries(entryId: EntryID) {
+    const entry = state.entriesById[entryId]
+    if (!entry) return null
+    switch (entry.type) {
+      case 'Profile':
+        return (
+          <Draggable
+            isDescription={true}
+            title={
+              new DOMParser().parseFromString(entry.data.description ?? '', 'text/html').body
+                .textContent
+            }
+          />
+        )
+      case 'Experience':
+        return <Draggable title={entry.data.title} subtitle={entry.data.employer} />
+      case 'Projects':
+      case 'Education':
+        return <Draggable title={entry.data.title} subtitle={entry.data.subtitle} />
+      case 'Skills':
+        return <Draggable title={entry.data.skill} />
+
+      default:
+        return null
+    }
+  }
+
   return (
     <AccordionItem
       className="bg-card text-card-foreground rounded-xl border shadow-sm"
       value={blockId}
     >
-      <AccordionTrigger className="px-6">
+      <AccordionTrigger className="p-6">
         <Stack className="text-xl">
           {icon}
           {title}
         </Stack>
       </AccordionTrigger>
-      <AccordionContent className="flex flex-col gap-4 text-balance px-6">
+      <AccordionContent className="flex flex-col text-balance px-6 pb-0">
         {state.blocksById[blockId].entryIds.length == 0 ? (
           <div>Add an entry to get started!</div>
         ) : (
@@ -36,14 +64,14 @@ export default function Block({ blockId, title, icon, onEntryClick, component }:
             <div
               key={entryId}
               onClick={() => onEntryClick(blockId, entryId)}
-              className="cursor-pointer"
+              className="hover:bg-accent cursor-pointer border-b first:border-t first:pt-5 border-border py-5"
             >
-              <Draggable preview={entryId} />
+              {renderEntries(entryId)}
             </div>
           ))
         )}
 
-        <Stack justify="center">
+        <Stack justify="center" className="p-6">
           <Button
             onClick={() =>
               dispatch({

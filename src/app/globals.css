@@ -225,3 +225,26 @@
 .ck-reset_all :not(.ck-reset_all-excluded *) {
   color: hsl(var(--color-foreground)) !important;
 }
+
+/* For Printing only*/
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+/* For Printing only*/
+@media print {
+  .page {
+    box-shadow: none !important;
+    margin: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    border: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+}

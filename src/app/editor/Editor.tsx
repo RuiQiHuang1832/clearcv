@@ -1,5 +1,5 @@
 'use client'
-import { Suspense, useState } from 'react'
+import { Suspense, useState, useTransition } from 'react'
 import { FiEdit3 } from 'react-icons/fi'
 
 import Block from '@/app/editor/Block'
@@ -14,6 +14,7 @@ import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/componen
 import { Stack } from '@/components/ui/stack'
 import { MdOutlineMail, MdOutlinePinDrop, MdOutlineSmartphone } from 'react-icons/md'
 import { toast } from 'sonner'
+import { AiOutlineLoading3Quarters } from 'react-icons/ai'
 
 export default function Editor() {
   const [showContentEditor, setShowContentEditor] = useState(false)
@@ -34,13 +35,15 @@ export default function Editor() {
   }
 
   const handleSave = (changes: Partial<Entry>) => {
-    dispatch({ type: 'entry/update', payload: { entryId: state.selectedEntryId!, changes } })
-    dispatch({
-      type: 'entry/select',
-      payload: { entryId: null, blockId: null },
+    startTransition(() => {
+      dispatch({ type: 'entry/update', payload: { entryId: state.selectedEntryId!, changes } })
+      dispatch({
+        type: 'entry/select',
+        payload: { entryId: null, blockId: null },
+      })
+      setShowContentEditor(false)
+      setCurrentComponent('')
     })
-    setShowContentEditor(false)
-    setCurrentComponent('')
   }
 
   const handleAddBlock = (component: EntryType) => {
@@ -56,7 +59,11 @@ export default function Editor() {
   const ContentEditor = currentComponent
     ? componentMap[currentComponent as keyof typeof componentMap]
     : null
+
   const main = state.entriesById['main']?.data as EntryOf<'Main'>['data']
+
+  const [isPending, startTransition] = useTransition()
+
   if (showContentEditor && ContentEditor) {
     return (
       <Suspense fallback={<div>Loading...</div>}>
@@ -64,7 +71,8 @@ export default function Editor() {
           <ContentEditor entryId={state.selectedEntryId!} onSubmit={handleSave}>
             <Stack className="w-full mt-5" justify="end">
               <Button type="submit" variant="outline">
-                Save
+                {isPending && <AiOutlineLoading3Quarters className="mr-2 h-4 w-4 animate-spin" />}
+                {isPending ? 'Saving...' : 'Save'}
               </Button>
               {currentComponent !== 'Main' && (
                 <AlertD

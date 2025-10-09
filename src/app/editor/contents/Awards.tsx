@@ -1,5 +1,4 @@
 import Ckeditor from '@/components/common/Ckeditor'
-import { DatePicker } from '@/components/common/DatePicker'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -25,7 +24,7 @@ export default function Awards({ children }: ContentProps) {
               <Label htmlFor="sub">Issuer</Label>
               <Input placeholder="Enter the award issuer" id="sub" />
             </Stack>
-            <DatePicker label="Date issued" />
+            {/* <DatePicker label="Date issued" /> */}
           </Stack>
 
           <Stack className="w-full" gap={3}>
