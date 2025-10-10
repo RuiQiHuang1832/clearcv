@@ -7,7 +7,7 @@ interface DraggableProps {
 export default function Draggable({
   title,
   subtitle,
-  fallback = 'Add New Entry...',
+  fallback = 'New Entry',
   isDescription = false,
 }: DraggableProps) {
   return (

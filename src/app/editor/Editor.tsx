@@ -34,9 +34,8 @@ export default function Editor() {
     setShowContentEditor(true)
   }
 
-  const handleSave = (changes: Partial<Entry>) => {
+  const handleSave = () => {
     startTransition(() => {
-      dispatch({ type: 'entry/update', payload: { entryId: state.selectedEntryId!, changes } })
       dispatch({
         type: 'entry/select',
         payload: { entryId: null, blockId: null },
@@ -72,7 +71,7 @@ export default function Editor() {
             <Stack className="w-full mt-5" justify="end">
               <Button type="submit" variant="outline">
                 {isPending && <AiOutlineLoading3Quarters className="mr-2 h-4 w-4 animate-spin" />}
-                {isPending ? 'Saving...' : 'Save'}
+                {isPending ? 'Saving...' : 'Done'}
               </Button>
               {currentComponent !== 'Main' && (
                 <AlertD

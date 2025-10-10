@@ -13,14 +13,14 @@ export default async function ResumePage({ params }: { params: { id: string } })
 
   return (
     <div className="grid grid-cols-[650px_2fr] h-screen px-4 max-w-[97rem] mx-auto ">
-      <aside className="mt-20 overflow-y-auto hide-scrollbar ">
-        <ResumeProvider>
+      <ResumeProvider>
+        <aside className="mt-20 overflow-y-auto hide-scrollbar ">
           <Editor />
-        </ResumeProvider>
-      </aside>
-      <div className="mt-20  overflow-y-auto hide-scrollbar pt-0 p-8 ">
-        <Preview />
-      </div>
+        </aside>
+        <div className="mt-20  overflow-y-auto hide-scrollbar pt-0 p-8 ">
+          <Preview />
+        </div>
+      </ResumeProvider>
     </div>
   )
 }

@@ -51,12 +51,12 @@ export default function Block({ blockId, title, icon, onEntryClick, component }:
       value={blockId}
     >
       <AccordionTrigger className="p-6">
-        <Stack className="text-xl">
+        <Stack className="text-xl font-bold">
           {icon}
           {title}
         </Stack>
       </AccordionTrigger>
-      <AccordionContent className="flex flex-col text-balance px-6 pb-0">
+      <AccordionContent className="flex flex-col text-balance px-6 pb-0  divide-y divide-border">
         {state.blocksById[blockId].entryIds.length == 0 ? (
           <div>Add an entry to get started!</div>
         ) : (
@@ -64,7 +64,7 @@ export default function Block({ blockId, title, icon, onEntryClick, component }:
             <div
               key={entryId}
               onClick={() => onEntryClick(blockId, entryId)}
-              className="hover:bg-accent cursor-pointer border-b first:border-t first:pt-5 border-border py-5"
+              className="hover:bg-accent cursor-pointer first:pt-5  py-5"
             >
               {renderEntries(entryId)}
             </div>

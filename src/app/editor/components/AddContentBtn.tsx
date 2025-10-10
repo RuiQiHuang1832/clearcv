@@ -20,7 +20,7 @@ export function AddContentBtn({ onClick }: AddContentBtnProps) {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Button variant="outline">Add Content Block</Button>
+        <Button variant="default">Add Content Block</Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[calc(100%-3rem)] 2xl:max-w-[1500px]">
         <DialogHeader>

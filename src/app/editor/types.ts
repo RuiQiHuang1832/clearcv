@@ -25,7 +25,7 @@ export interface ResumeState {
   blockOrder: BlockID[] // overall order of blocks
   selectedEntryId?: EntryID | null // which entry is “open” in the editor
   selectedBlockId?: BlockID | null // which block is “open” in the editor
-  additionalFields?: AdditionalFieldId[] // list of additional fields added by user
+  additionalFields?: AdditionalFieldId[] | undefined // list of additional fields added by user
 }
 
 export type EntryData =
