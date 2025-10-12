@@ -1,14 +1,31 @@
 'use client'
 import { useResume } from '@/app/editor/resume-store'
-import { EntryOf, EntryType } from '@/app/editor/types'
+import { BlockID, EntryID, EntryOf, EntryType } from '@/app/editor/types'
 import { Paper } from '@/app/preview/Paper'
 import Basic from '@/app/templates/Basic'
 export default function Preview() {
   const { state } = useResume()
   const main = state.entriesById['main']?.data as EntryOf<'Main'>['data']
+
   const blocks = state.blockOrder
     .filter((blockId) => state.blocksById[blockId].component !== 'Main')
     .map((blockId) => state.blocksById[blockId].component as EntryType)
+
+  const entriesKeyed: Record<BlockID, EntryID[]>[] = state.blockOrder
+    .filter((blockId) => state.blocksById[blockId].component !== 'Main')
+    .map((blockId) => {
+      return {
+        [blockId]: state.blocksById[blockId].entryIds,
+      }
+    })
+
+  const data = entriesKeyed.map((entry) => {
+    return entry[Object.keys(entry)[0]].map((id) => {
+      return state.entriesById[id]?.data
+    })
+  })
+  console.log(data)
+
   return (
     <Paper className="">
       <Basic
@@ -27,6 +44,7 @@ export default function Preview() {
         blog={main.blog}
         github={main.github}
         blocks={blocks}
+        data={data}
       />
     </Paper>
   )

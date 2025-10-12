@@ -6,15 +6,15 @@ import Block from '@/app/editor/Block'
 import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
 import { componentMap, contents } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
-import { Entry, EntryOf, type BlockID, type EntryID, type EntryType } from '@/app/editor/types'
+import { EntryOf, type BlockID, type EntryID, type EntryType } from '@/app/editor/types'
 import AlertD from '@/components/common/AlertDialog'
 import { Accordion } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Stack } from '@/components/ui/stack'
+import { AiOutlineLoading3Quarters } from 'react-icons/ai'
 import { MdOutlineMail, MdOutlinePinDrop, MdOutlineSmartphone } from 'react-icons/md'
 import { toast } from 'sonner'
-import { AiOutlineLoading3Quarters } from 'react-icons/ai'
 
 export default function Editor() {
   const [showContentEditor, setShowContentEditor] = useState(false)
@@ -71,7 +71,7 @@ export default function Editor() {
             <Stack className="w-full mt-5" justify="end">
               <Button type="submit" variant="outline">
                 {isPending && <AiOutlineLoading3Quarters className="mr-2 h-4 w-4 animate-spin" />}
-                {isPending ? 'Saving...' : 'Done'}
+                {isPending ? 'Saving...' : 'Save'}
               </Button>
               {currentComponent !== 'Main' && (
                 <AlertD

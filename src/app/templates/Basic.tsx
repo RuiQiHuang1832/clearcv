@@ -3,9 +3,11 @@ import { EntryOf, EntryType } from '@/app/editor/types'
 import { Stack } from '@/components/ui/stack'
 import { BookOpen, Briefcase, FolderGit2, Globe, Heart, Mail, MapPin, Phone } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaX } from 'react-icons/fa6'
+import Section from './components/Section'
 interface BasicProps extends Partial<EntryOf<'Main'>['data']> {
   additionalFields: AdditionalFieldId[] | undefined
   blocks: EntryType[]
+  data: Record<string, string | Date>[][]
 }
 
 const iconMap = {
@@ -58,9 +60,9 @@ export default function Basic({ ...props }: BasicProps) {
           )
         })}
       </Stack>
-      <Stack direction="col" className="mt-5" gap={2}>
-        {props.blocks.map((e) => {
-          return <div key={e}>{e}</div>
+      <Stack direction="col" align="start" className="mt-5 w-full" gap={4}>
+        {props.blocks.map((e, i) => {
+          return <Section key={e + i} title={e} data={props.data[i]} block={props.blocks[i]} />
         })}
       </Stack>
     </Stack>

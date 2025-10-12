@@ -153,6 +153,9 @@
   }
 }
 
+.description p {
+  @apply leading-5 tracking-normal;
+}
 .fade-up {
   opacity: 0;
   transform: translateY(20px);
@@ -198,10 +201,11 @@
   /* --ck-spacing-standard: 1.2rem !important; */
 }
 /* Restores proper bullet point visibility in the editor */
-.ck-content ol,
-.ck-content ul {
-  padding-left: 1rem;
+article > ul,
+div > ul {
   line-height: calc(var(--spacing) * 7);
+  list-style: disc;
+  margin-left: 1rem;
 }
 
 .ck.ck-editor__editable.ck-focused:not(.ck-editor__nested-editable) {
