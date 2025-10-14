@@ -5,14 +5,18 @@ type ProjectsLayoutProps = Partial<EntryOf<'Projects'>>
 
 export default function ProjectsLayout({ ...props }: ProjectsLayoutProps) {
   const { data } = props
-  const startDate = new Date(data?.startDate as Date).toLocaleDateString('en-US', {
-    month: '2-digit',
-    year: 'numeric',
-  })
-  const endDate = new Date(data?.endDate as Date).toLocaleDateString('en-US', {
-    month: '2-digit',
-    year: 'numeric',
-  })
+  const startDate = data?.startDate
+    ? new Date(data?.startDate).toLocaleDateString('en-US', {
+        month: '2-digit',
+        year: 'numeric',
+      })
+    : ''
+  const endDate = data?.endDate
+    ? new Date(data?.endDate).toLocaleDateString('en-US', {
+        month: '2-digit',
+        year: 'numeric',
+      })
+    : ''
   return (
     <div>
       <Stack className="flex-nowrap" align="start">
@@ -26,7 +30,11 @@ export default function ProjectsLayout({ ...props }: ProjectsLayoutProps) {
           />
         </div>
         <div>
-          {startDate} - {endDate}
+          {startDate && endDate
+            ? `${startDate} - ${endDate}`
+            : startDate && !endDate
+            ? `${startDate} - Present`
+            : startDate || endDate}
         </div>
       </Stack>
     </div>

@@ -8,7 +8,7 @@ import { FaTrophy } from 'react-icons/fa'
 import { MdInterests } from 'react-icons/md'
 import { RiBook2Fill, RiBrainFill, RiTranslate2, RiUserStarFill } from 'react-icons/ri'
 
-type Content = {
+type ContentShape = {
   title: string
   component: EntryType
   icon: React.ReactNode
@@ -16,7 +16,7 @@ type Content = {
   disabled: boolean
 }
 
-export const contents: Content[] = [
+export const contents= [
   {
     title: 'Profile',
     component: 'Profile',
@@ -87,7 +87,9 @@ export const contents: Content[] = [
     info: 'Awards like student competitions, hackathons, etc.',
     disabled: true,
   },
-]
+] as const satisfies readonly ContentShape[]
+
+export type ContentTitle = (typeof contents)[number]['title']
 
 // Lazy load, only load when needed (user clicks), except Main which is the first block and always loaded
 export const componentMap = {

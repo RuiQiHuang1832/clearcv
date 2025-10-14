@@ -1,6 +1,7 @@
 'use client'
+import { ContentTitle } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
-import { BlockID, EntryID, EntryOf, EntryType } from '@/app/editor/types'
+import { BlockID, EntryID, EntryOf, } from '@/app/editor/types'
 import { Paper } from '@/app/preview/Paper'
 import Basic from '@/app/templates/Basic'
 export default function Preview() {
@@ -8,11 +9,11 @@ export default function Preview() {
   const main = state.entriesById['main']?.data as EntryOf<'Main'>['data']
 
   const blocks = state.blockOrder
-    .filter((blockId) => state.blocksById[blockId].component !== 'Main')
-    .map((blockId) => state.blocksById[blockId].component as EntryType)
+    .filter((blockId) => state.blocksById[blockId].title !== 'Main')
+    .map((blockId) => state.blocksById[blockId].title as ContentTitle)
 
   const entriesKeyed: Record<BlockID, EntryID[]>[] = state.blockOrder
-    .filter((blockId) => state.blocksById[blockId].component !== 'Main')
+    .filter((blockId) => state.blocksById[blockId].title !== 'Main')
     .map((blockId) => {
       return {
         [blockId]: state.blocksById[blockId].entryIds,

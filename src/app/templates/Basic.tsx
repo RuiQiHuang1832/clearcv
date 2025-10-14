@@ -1,13 +1,31 @@
+import {
+  EducationLayout,
+  ExperienceLayout,
+  ProfileLayout,
+  ProjectsLayout,
+  SkillsLayout,
+} from '@/app/editor/BasicLayout'
+import { type ContentTitle } from '@/app/editor/ContentList'
 import { AdditionalFieldId } from '@/app/editor/data/fields'
-import { EntryOf, EntryType } from '@/app/editor/types'
+import { EntryOf } from '@/app/editor/types'
 import { Stack } from '@/components/ui/stack'
 import { BookOpen, Briefcase, FolderGit2, Globe, Heart, Mail, MapPin, Phone } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaX } from 'react-icons/fa6'
 import Section from './components/Section'
 interface BasicProps extends Partial<EntryOf<'Main'>['data']> {
   additionalFields: AdditionalFieldId[] | undefined
-  blocks: EntryType[]
+  blocks: ContentTitle[]
   data: Record<string, string | Date>[][]
+}
+
+export const layoutMap: Partial<
+  Record<ContentTitle, React.ComponentType<{ data: Record<string, string | Date> }>>
+> = {
+  Profile: ProfileLayout,
+  'Professional Experience': ExperienceLayout,
+  Education: EducationLayout,
+  Skills: SkillsLayout,
+  Projects: ProjectsLayout,
 }
 
 const iconMap = {
@@ -62,7 +80,7 @@ export default function Basic({ ...props }: BasicProps) {
       </Stack>
       <Stack direction="col" align="start" className="mt-5 w-full" gap={4}>
         {props.blocks.map((e, i) => {
-          return <Section key={e + i} title={e} data={props.data[i]} block={props.blocks[i]} />
+          return <Section key={`${e}-${i}`} data={props.data[i]} block={props.blocks[i]} />
         })}
       </Stack>
     </Stack>

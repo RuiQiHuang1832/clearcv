@@ -45,8 +45,8 @@ export default function Editor() {
     })
   }
 
-  const handleAddBlock = (component: EntryType) => {
-    dispatch({ type: 'block/add', payload: { component } })
+  const handleAddBlock = (component: EntryType, title: string) => {
+    dispatch({ type: 'block/add', payload: { component, title } })
   }
 
   const handleRemoveEntry = (blockId: BlockID, entryId: EntryID) => {
@@ -141,7 +141,7 @@ export default function Editor() {
           )
         })}
       </Accordion>
-      <AddContentBtn onClick={(c) => handleAddBlock(c)} />
+      <AddContentBtn onClick={handleAddBlock} />
     </Stack>
   )
 }

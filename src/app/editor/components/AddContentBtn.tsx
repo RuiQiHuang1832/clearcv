@@ -13,7 +13,7 @@ import {
 import { Stack } from '@/components/ui/stack'
 import { type EntryType } from '../types'
 interface AddContentBtnProps {
-  onClick: (component: EntryType) => void
+  onClick: (component: EntryType, title: string) => void
 }
 
 export function AddContentBtn({ onClick }: AddContentBtnProps) {
@@ -33,7 +33,7 @@ export function AddContentBtn({ onClick }: AddContentBtnProps) {
               <Button
                 className="h-auto p-0 rounded-xl"
                 variant="outline"
-                onClick={() => onClick(content.component)}
+                onClick={() => onClick(content.component, content.title)}
                 disabled={content.disabled}
               >
                 <Card className="h-full text-wrap text-left w-full bg-transparent hover:bg-transparent pt-4 pb-8">

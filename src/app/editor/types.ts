@@ -16,6 +16,7 @@ export interface BaseEntry {
 export interface Block {
   id: BlockID
   component: string
+  title: string
   entryIds: EntryID[]
 }
 

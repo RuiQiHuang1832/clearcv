@@ -12,7 +12,7 @@ import React, { createContext, useContext, useEffect, useMemo, useReducer } from
 const STORAGE_KEY = 'clearcv-state-v1'
 
 type Action =
-  | { type: 'block/add'; payload: { id?: BlockID; component: string } }
+  | { type: 'block/add'; payload: { id?: BlockID; component: string, title:string } }
   | { type: 'block/remove'; payload: { blockId: BlockID } }
   | { type: 'block/select'; payload: { blockId: BlockID; entryId: EntryID } }
   | {
@@ -42,6 +42,7 @@ const initialState: ResumeState = {
     main: {
       id: defaultBlockId,
       component: 'Main',
+      title: 'Main',
       entryIds: [defaultBlockId],
     },
   },
@@ -66,6 +67,7 @@ function reducer(state: ResumeState, action: Action): ResumeState {
           [id]: {
             id,
             component: action.payload.component,
+            title: action.payload.title,
             entryIds: [],
           },
         },
