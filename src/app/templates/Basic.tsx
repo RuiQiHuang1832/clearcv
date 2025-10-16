@@ -13,7 +13,8 @@ import { BookOpen, Briefcase, FolderGit2, Globe, Heart, Mail, MapPin, Phone } fr
 import { FaGithub, FaLinkedin, FaX } from 'react-icons/fa6'
 import Section from './components/Section'
 interface BasicProps extends Partial<EntryOf<'Main'>['data']> {
-  additionalFields: AdditionalFieldId[] | undefined
+  firstPage?: boolean
+  additionalFields?: AdditionalFieldId[] | undefined
   blocks: ContentTitle[]
   data: Record<string, string | Date>[][]
 }
@@ -54,31 +55,36 @@ const optionalFields = [
   'github',
 ] as const
 export default function Basic({ ...props }: BasicProps) {
+  const { firstPage = false } = props
   return (
     <Stack direction="col" gap={1}>
-      <h3 className="font-bold">{props.name}</h3>
-      <p className="text-xl">{props.title}</p>
-      <Stack justify="center" className="mt-3 flex-wrap gap-x-3 text-sm">
-        {requiredFields.map((key) => {
-          const Icon = iconMap[key]
-          return (
-            <span key={key} className="flex items-center gap-2">
-              <Icon size={16} /> {props[key]}
-            </span>
-          )
-        })}
-        {optionalFields.map((key) => {
-          const Icon = iconMap[key]
-          return (
-            props.additionalFields?.includes(key) && (
-              <span key={key} className="flex items-center gap-2">
-                <Icon size={16} /> {props[key]}
-              </span>
-            )
-          )
-        })}
-      </Stack>
-      <Stack direction="col" align="start" className="mt-5 w-full" gap={4}>
+      {firstPage && (
+        <>
+          <h3 className="font-bold">{props.name}</h3>
+          <p className="text-lg">{props.title}</p>
+          <Stack justify="center" className="mt-3 flex-wrap gap-x-3 text-sm">
+            {requiredFields.map((key) => {
+              const Icon = iconMap[key]
+              return (
+                <span key={key} className="flex items-center gap-2">
+                  <Icon size={16} /> {props[key]}
+                </span>
+              )
+            })}
+            {optionalFields.map((key) => {
+              const Icon = iconMap[key]
+              return (
+                props.additionalFields?.includes(key) && (
+                  <span key={key} className="flex items-center gap-2">
+                    <Icon size={16} /> {props[key]}
+                  </span>
+                )
+              )
+            })}
+          </Stack>
+        </>
+      )}
+      <Stack direction="col" align="start" className="mt-5 w-full" gap={5}>
         {props.blocks.map((e, i) => {
           return <Section key={`${e}-${i}`} data={props.data[i]} block={props.blocks[i]} />
         })}

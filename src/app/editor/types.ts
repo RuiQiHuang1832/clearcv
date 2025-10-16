@@ -1,5 +1,4 @@
-
-import { type AdditionalFieldId } from "@/app/editor/data/fields"
+import { type AdditionalFieldId } from '@/app/editor/data/fields'
 // Remove later
 /* eslint-disable @typescript-eslint/no-empty-object-type */
 export type BlockID = string

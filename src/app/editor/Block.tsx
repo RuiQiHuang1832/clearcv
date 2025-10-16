@@ -58,7 +58,7 @@ export default function Block({ blockId, title, icon, onEntryClick, component }:
       </AccordionTrigger>
       <AccordionContent className="flex flex-col text-balance px-6 pb-0  divide-y divide-border">
         {state.blocksById[blockId].entryIds.length == 0 ? (
-          <div>Add an entry to get started!</div>
+          <div className="border-0">Add an entry to get started!</div>
         ) : (
           state.blocksById[blockId].entryIds.map((entryId) => (
             <div

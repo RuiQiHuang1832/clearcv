@@ -1,9 +1,11 @@
 'use client'
 import { ContentTitle } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
-import { BlockID, EntryID, EntryOf, } from '@/app/editor/types'
+import { BlockID, EntryID, EntryOf } from '@/app/editor/types'
 import { Paper } from '@/app/preview/Paper'
 import Basic from '@/app/templates/Basic'
+import { Stack } from '@/components/ui/stack'
+import { useEffect, useRef, useState } from 'react'
 export default function Preview() {
   const { state } = useResume()
   const main = state.entriesById['main']?.data as EntryOf<'Main'>['data']
@@ -25,28 +27,67 @@ export default function Preview() {
       return state.entriesById[id]?.data
     })
   })
-  console.log(data)
+
+  // --- Simple spill-and-fill pagination (2 pages) ---
+  const containerRef = useRef<HTMLDivElement | null>(null)
+  const [splitIndex, setSplitIndex] = useState<number>(blocks.length)
+
+  // Reset split when content structure changes
+  useEffect(() => {
+    setSplitIndex(blocks.length)
+  }, [blocks.length])
+
+  // After render, if page 1 overflows, move one section to page 2; repeat until it fits
+  useEffect(() => {
+    const el = containerRef.current
+    console.log('Checking fit...')
+    if (!el) return
+    // small tolerance to avoid oscillation due to subpixel/line-height rounding
+    console.log(el.scrollHeight)
+    console.log(el.clientHeight)
+
+    const fits = el.scrollHeight <= 950
+    if (!fits && splitIndex > 1) {
+      console.log('Does not fit')
+      // Defer to next frame to avoid layout thrash
+      requestAnimationFrame(() => setSplitIndex((n) => Math.max(1, n - 1)))
+    }
+  })
+  const firstPageBlocks = blocks.slice(0, splitIndex)
+  const firstPageData = data.slice(0, splitIndex)
+  const restBlocks = blocks.slice(splitIndex)
+  const restData = data.slice(splitIndex)
 
   return (
-    <Paper className="">
-      <Basic
-        additionalFields={state.additionalFields}
-        name={main.name}
-        title={main.title}
-        email={main.email}
-        phone={main.phone}
-        location={main.location}
-        website={main.website}
-        linkedin={main.linkedin}
-        visaStatus={main.visaStatus}
-        maritalStatus={main.maritalStatus}
-        portfolio={main.portfolio}
-        twitter={main.twitter}
-        blog={main.blog}
-        github={main.github}
-        blocks={blocks}
-        data={data}
-      />
-    </Paper>
+    <Stack direction="col" align="center" className="w-full" gap={10}>
+      <Paper>
+        <div ref={containerRef} className="h-full">
+          <Basic
+            firstPage={true}
+            additionalFields={state.additionalFields}
+            name={main.name}
+            title={main.title}
+            email={main.email}
+            phone={main.phone}
+            location={main.location}
+            website={main.website}
+            linkedin={main.linkedin}
+            visaStatus={main.visaStatus}
+            maritalStatus={main.maritalStatus}
+            portfolio={main.portfolio}
+            twitter={main.twitter}
+            blog={main.blog}
+            github={main.github}
+            blocks={firstPageBlocks}
+            data={firstPageData}
+          />
+        </div>
+      </Paper>
+      {restBlocks.length > 0 && (
+        <Paper>
+          <Basic blocks={restBlocks} data={restData} />
+        </Paper>
+      )}
+    </Stack>
   )
 }

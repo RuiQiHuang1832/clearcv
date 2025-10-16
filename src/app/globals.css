@@ -137,9 +137,9 @@
   h6 {
     @apply text-base font-medium;
   }
-  p {
+  /* p {
     @apply leading-7;
-  }
+  } */
   small {
     @apply text-sm leading-none font-medium;
   }
@@ -153,9 +153,10 @@
   }
 }
 
-.description p {
-  @apply leading-5 tracking-normal;
+article.description {
+  @apply leading-5 tracking-tight;
 }
+
 .fade-up {
   opacity: 0;
   transform: translateY(20px);
@@ -203,7 +204,7 @@
 /* Restores proper bullet point visibility in the editor */
 article > ul,
 div > ul {
-  line-height: calc(var(--spacing) * 7);
+  /* line-height: calc(var(--spacing) * 7); */
   list-style: disc;
   margin-left: 1rem;
 }

@@ -48,7 +48,6 @@ export default function Editor() {
   const handleAddBlock = (component: EntryType, title: string) => {
     dispatch({ type: 'block/add', payload: { component, title } })
   }
-
   const handleRemoveEntry = (blockId: BlockID, entryId: EntryID) => {
     dispatch({ type: 'entry/remove', payload: { blockId, entryId } })
     setShowContentEditor(false)
@@ -94,7 +93,7 @@ export default function Editor() {
         <CardHeader>
           <CardTitle className="">
             <div className="p-0 text-xl">{main?.name || 'Your Name'}</div>
-            <p className="text-muted-foreground text-lg">{main?.title || 'Title'}</p>
+            <p className="text-muted-foreground text-lg font-normal">{main?.title || 'Title'}</p>
           </CardTitle>
           <CardAction>
             <Button
@@ -141,7 +140,9 @@ export default function Editor() {
           )
         })}
       </Accordion>
-      <AddContentBtn onClick={handleAddBlock} />
+      <Stack>
+        <AddContentBtn onClick={handleAddBlock} />
+      </Stack>
     </Stack>
   )
 }

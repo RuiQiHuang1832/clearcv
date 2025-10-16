@@ -4,7 +4,7 @@ import {
   type BlockID,
   type Entry,
   type EntryID,
-  EntryType,
+  type EntryType,
   type ResumeState,
 } from '@/app/editor/types'
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
@@ -12,7 +12,7 @@ import React, { createContext, useContext, useEffect, useMemo, useReducer } from
 const STORAGE_KEY = 'clearcv-state-v1'
 
 type Action =
-  | { type: 'block/add'; payload: { id?: BlockID; component: string, title:string } }
+  | { type: 'block/add'; payload: { id?: BlockID; component: string; title: string } }
   | { type: 'block/remove'; payload: { blockId: BlockID } }
   | { type: 'block/select'; payload: { blockId: BlockID; entryId: EntryID } }
   | {
