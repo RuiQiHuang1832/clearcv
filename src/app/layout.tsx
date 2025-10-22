@@ -1,7 +1,7 @@
+import { Toaster } from '@/components/ui/sonner'
 import { ThemeProvider } from '@/components/ui/theme-provider'
 import { GeistSans } from 'geist/font/sans'
 import type { Metadata } from 'next'
-import { Toaster } from '@/components/ui/sonner'
 
 import './globals.css'
 export const metadata: Metadata = {
@@ -35,7 +35,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <div className="min-h-dvh grid grid-rows-[1fr]">
+          <div className="min-h-dvh grid grid-rows-[1fr] ">
             <main>{children}</main>
           </div>
           <Toaster richColors />

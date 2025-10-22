@@ -87,6 +87,7 @@ export default function Editor() {
       </Suspense>
     )
   }
+
   return (
     <Stack direction="col" gap={5}>
       <Card className="gap-3 w-full">

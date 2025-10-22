@@ -17,7 +17,6 @@ interface BasicProps extends Partial<EntryOf<'Main'>['data']> {
   additionalFields?: AdditionalFieldId[] | undefined
   blocks: ContentTitle[]
   data: Record<string, string | Date>[][]
-  firstSectionRef?: React.Ref<HTMLDivElement> // new: attach to first section wrapper
 }
 
 export const layoutMap: Partial<
@@ -56,7 +55,7 @@ const optionalFields = [
   'github',
 ] as const
 export default function Basic({ ...props }: BasicProps) {
-  const { blocks, data, firstPage = false, firstSectionRef } = props
+  const { blocks, data, firstPage = false } = props
   return (
     <Stack direction="col" gap={1}>
       {firstPage && (
@@ -88,11 +87,7 @@ export default function Basic({ ...props }: BasicProps) {
       <Stack direction="col" align="start" className="mt-5 w-full" gap={5}>
         {blocks.map((e, i) => {
           return (
-            <div
-              className={`w-full ${i === 0 ? firstSectionRef : ''}`}
-              key={`${e}-${i}`}
-              ref={i === 0 ? firstSectionRef : undefined}
-            >
+            <div className={`w-full`} key={`${e}-${i}`}>
               <Section data={data[i]} block={blocks[i]} />
             </div>
           )
