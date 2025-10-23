@@ -1,5 +1,5 @@
 import { type ContentTitle } from '@/app/editor/ContentList'
-import { layoutMap } from '@/app/templates/Basic'
+import { layoutMap } from '@/app/resume-templates/Basic'
 import { Separator } from '@/components/ui/separator'
 import { Stack } from '@/components/ui/stack'
 interface SectionProps {

@@ -7,6 +7,7 @@ import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
 import { componentMap, contents } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
 import { EntryOf, type BlockID, type EntryID, type EntryType } from '@/app/editor/types'
+import EntrySkeleton from '@/app/skeleton/EntrySkeleton'
 import AlertD from '@/components/common/AlertDialog'
 import { Accordion } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
@@ -64,7 +65,7 @@ export default function Editor() {
 
   if (showContentEditor && ContentEditor) {
     return (
-      <Suspense fallback={<div>Loading...</div>}>
+      <Suspense fallback={<EntrySkeleton />}>
         <Stack>
           <ContentEditor entryId={state.selectedEntryId!} onSubmit={handleSave}>
             <Stack className="w-full mt-5" justify="end">
@@ -89,7 +90,7 @@ export default function Editor() {
   }
 
   return (
-    <Stack direction="col" gap={5}>
+    <Stack direction="col" gap={5} className="pb-40">
       <Card className="gap-3 w-full">
         <CardHeader>
           <CardTitle className="">

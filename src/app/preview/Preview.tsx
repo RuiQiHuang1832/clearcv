@@ -3,7 +3,7 @@ import { type ContentTitle } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
 import { EntryOf } from '@/app/editor/types'
 import { Paper } from '@/app/preview/Paper'
-import Basic from '@/app/templates/Basic'
+import Basic from '@/app/resume-templates/Basic'
 import { Stack } from '@/components/ui/stack'
 import { startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
@@ -98,7 +98,7 @@ export default function Preview() {
 
   useEffect(() => {
     // Key that changes if titles or order change;
-    const key = blocks.join('|') // or state.blockOrder.join('|') 
+    const key = blocks.join('|') // or state.blockOrder.join('|')
 
     if (key !== lastBlocksKey.current) {
       lastBlocksKey.current = key

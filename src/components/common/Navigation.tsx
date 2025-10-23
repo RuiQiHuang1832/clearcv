@@ -10,8 +10,8 @@ export default function Navigation() {
           <h2>ClearCV</h2>
         </Link>
         <Stack>
-          <Link href="/resumes">
-            <Button>Start Building</Button>
+          <Link href="/resume/1">
+            <Button size="lg">Start Building</Button>
           </Link>
           <Theme></Theme>
         </Stack>
