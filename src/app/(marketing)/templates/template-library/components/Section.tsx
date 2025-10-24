@@ -1,5 +1,5 @@
+import { layoutMap } from '@/app/(marketing)/templates/template-library/Basic'
 import { type ContentTitle } from '@/app/editor/ContentList'
-import { layoutMap } from '@/app/templates/template-library/Basic'
 import { Separator } from '@/components/ui/separator'
 import { Stack } from '@/components/ui/stack'
 interface SectionProps {

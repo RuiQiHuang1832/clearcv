@@ -4,7 +4,7 @@ import Link from 'next/link'
 export default function Home() {
   return (
     <div className="text-center">
-      <Stack direction="col">
+      <Stack direction="col" className="space-y-3">
         <h1 className="md:text-6xl text-5xl max-w-[20ch] mx-auto leading-tight">
           Build a clean, ATS-friendly resume in minutes.
         </h1>
@@ -13,7 +13,7 @@ export default function Home() {
           No fluff. Just a focused builder with instant preview and on-click PDF export. Oh, and
           it&apos;s free.
         </p>
-        <Stack className="mt-5">
+        <Stack>
           <Link href="/resume/1">
             <Button size="lg">Start Building</Button>
           </Link>
@@ -25,7 +25,7 @@ export default function Home() {
         </Stack>
 
         <video
-          className="mx-auto block w-full max-w-[45rem] rounded-xl my-10 "
+          className="mx-auto block w-full max-w-[45rem] rounded-xl  "
           autoPlay
           muted
           loop
