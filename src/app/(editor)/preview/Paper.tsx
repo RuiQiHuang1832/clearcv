@@ -12,7 +12,7 @@ type PaperProps = {
  */
 export function Paper({ children, className = '' }: PaperProps) {
   return (
-    <div className="page w-[8.5in] h-[11in] bg-white text-black border border-neutral-200 rounded-none p-13 mx-auto overflow-hidden print:p-0 print:shadow-none print:border-0 print:rounded-none">
+    <div className="page w-[8.5in] h-[11in] bg-white text-black border border-neutral-200 rounded-none p-13 mx-auto overflow-hidden print:p-0 print:shadow-none print:border-0 print:rounded-none paper">
       <div className={className}>{children}</div>
     </div>
   )

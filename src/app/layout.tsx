@@ -2,7 +2,6 @@ import { Toaster } from '@/components/ui/sonner'
 import { ThemeProvider } from '@/components/ui/theme-provider'
 import { GeistSans } from 'geist/font/sans'
 import type { Metadata } from 'next'
-
 import './globals.css'
 export const metadata: Metadata = {
   title: 'ClearCV',
@@ -25,19 +24,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${GeistSans.variable} ${GeistSans.className}`}
       suppressHydrationWarning
-    >
-      <body className={` antialiased`}>
+      className={`${GeistSans.variable} ${GeistSans.className}`}    >
+      <body className="antialiased">
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >
-          <div className="min-h-dvh grid grid-rows-[1fr] ">
-            <main>{children}</main>
-          </div>
+          {children}
           <Toaster richColors />
         </ThemeProvider>
       </body>

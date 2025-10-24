@@ -16,7 +16,7 @@ interface AlertDProps {
   trigger: string
   title: string
   description: string
-  onAction: () => void
+  onAction?: () => void
   onActionTitle?: string
 }
 

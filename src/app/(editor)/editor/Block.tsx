@@ -47,7 +47,7 @@ export default function Block({ blockId, title, icon, onEntryClick, component }:
 
   return (
     <AccordionItem
-      className="bg-card text-card-foreground rounded-xl border shadow-sm"
+      className="bg-card text-card-foreground rounded-xl border shadow-sm hover:shadow-[0_8px_16px_rgba(0,0,0,0.1)] transition-shadow duration-200"
       value={blockId}
     >
       <AccordionTrigger className="p-6">

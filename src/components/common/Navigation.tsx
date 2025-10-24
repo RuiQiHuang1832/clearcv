@@ -7,9 +7,9 @@ export default function Navigation() {
     <div className="mt-5">
       <Stack justify="between">
         <Link href="/">
-          <h2>ClearCV</h2>
+          <h2 className="pb-0">ClearCV</h2>
         </Link>
-        <Stack>
+        <Stack >
           <Link href="/resume/1">
             <Button size="lg">Start Building</Button>
           </Link>

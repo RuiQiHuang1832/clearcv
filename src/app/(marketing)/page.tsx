@@ -1,13 +1,9 @@
-import Footer from '@/components/common/Footer'
-import Navigation from '@/components/common/Navigation'
 import { Button } from '@/components/ui/button'
 import { Stack } from '@/components/ui/stack'
 import Link from 'next/link'
 export default function Home() {
   return (
-    <div className="max-w-[1600px] mx-auto px-4 text-center">
-      <Navigation />
-
+    <div className="text-center">
       <Stack direction="col">
         <h1 className="md:text-6xl text-5xl max-w-[20ch] mx-auto leading-tight">
           Build a clean, ATS-friendly resume in minutes.
@@ -40,7 +36,6 @@ export default function Home() {
           <source src="/test.mp4" type="video/mp4" />
         </video>
       </Stack>
-      <Footer />
     </div>
   )
 }
