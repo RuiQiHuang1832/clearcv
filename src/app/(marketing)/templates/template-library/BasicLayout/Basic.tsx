@@ -1,16 +1,10 @@
-import {
-  EducationLayout,
-  ExperienceLayout,
-  ProfileLayout,
-  ProjectsLayout,
-  SkillsLayout,
-} from '@/app/editor/BasicLayout'
 import { type ContentTitle } from '@/app/editor/ContentList'
 import { AdditionalFieldId } from '@/app/editor/data/fields'
 import { EntryOf } from '@/app/editor/types'
 import { Stack } from '@/components/ui/stack'
 import { BookOpen, Briefcase, FolderGit2, Globe, Heart, Mail, MapPin, Phone } from 'lucide-react'
 import { FaGithub, FaLinkedin, FaX } from 'react-icons/fa6'
+import { EducationLayout, ExperienceLayout, ProfileLayout, ProjectsLayout, SkillsLayout } from '.'
 import Section from './components/Section'
 interface BasicProps extends Partial<EntryOf<'Main'>['data']> {
   firstPage?: boolean

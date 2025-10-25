@@ -6,10 +6,11 @@ import {
   type EntryID,
   type EntryType,
   type ResumeState,
+  type TemplateId,
 } from '@/app/editor/types'
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
 
-const STORAGE_KEY = 'clearcv-state-v1'
+const STORAGE_KEY = 'clearcv-state-v2'
 
 type Action =
   | { type: 'block/add'; payload: { id?: BlockID; component: string; title: string } }
@@ -31,6 +32,8 @@ type Action =
   | { type: 'entry/update'; payload: { entryId: string; changes: Partial<Entry> } }
   | { type: 'main/addField'; payload: { fieldId: AdditionalFieldId } }
   | { type: 'main/removeField'; payload: { fieldId: AdditionalFieldId } }
+  | { type: 'template/set'; payload: { templateId: TemplateId } }
+
 
 // Simple unique ID generator
 const makeId = (): string => crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
@@ -53,6 +56,7 @@ const initialState: ResumeState = {
   selectedEntryId: null,
   selectedBlockId: null,
   additionalFields: [],
+  templateId: 'basic',
 }
 // Reducer function to handle state changes
 function reducer(state: ResumeState, action: Action): ResumeState {
@@ -177,6 +181,9 @@ function reducer(state: ResumeState, action: Action): ResumeState {
         ...state,
         additionalFields: [...(state.additionalFields ?? []).filter((id) => id !== fieldId)],
       }
+    }
+    case 'template/set': {
+      return { ...state, templateId: action.payload.templateId }
     }
     default:
       return state

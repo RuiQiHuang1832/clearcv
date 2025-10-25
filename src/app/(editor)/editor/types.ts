@@ -5,6 +5,7 @@ export type BlockID = string
 export type EntryID = string
 
 export type Entry = BaseEntry & EntryData
+export type TemplateId = 'basic' | 'modern' | 'professional' | 'minimalist' | 'creative'
 
 export interface BaseEntry {
   id?: EntryID // optional because it will be generated if empty
@@ -26,6 +27,7 @@ export interface ResumeState {
   selectedEntryId?: EntryID | null // which entry is “open” in the editor
   selectedBlockId?: BlockID | null // which block is “open” in the editor
   additionalFields?: AdditionalFieldId[] | undefined // list of additional fields added by user
+  templateId: TemplateId
 }
 
 export type EntryData =

@@ -1,4 +1,4 @@
-import Template from '@/app/editor/BasicLayout/Template'
+import Template from './Template'
 import { EntryOf } from '@/app/editor/types'
 
 type ProfileLayoutProps = Partial<EntryOf<'Profile'>>

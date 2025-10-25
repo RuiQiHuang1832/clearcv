@@ -1,9 +1,9 @@
 'use client'
+import Basic from '@/app/(marketing)/templates/template-library/BasicLayout/Basic'
 import { type ContentTitle } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
 import { EntryOf } from '@/app/editor/types'
 import { Paper } from '@/app/preview/Paper'
-import Basic from '@/app/templates/template-library/Basic'
 import { Stack } from '@/components/ui/stack'
 import { startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 

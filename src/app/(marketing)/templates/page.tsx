@@ -1,13 +1,16 @@
-export default function Templates() {
+import { ResumeProvider } from '@/app/(editor)/editor/resume-store'
+import Library from '@/app/(marketing)/templates/Library'
+export default function TemplatesPage() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 py-20">
-      <div className="border p-4">Template 1</div>
-      <div className="border p-4">Template 2</div>
-      <div className="border p-4">Template 3</div>
-      <div className="border p-4">Template 4</div>
-      <div className="border p-4">Template 5</div>
+    <div className=" mx-auto">
+      <h1>Resume Templates</h1>
+      <p className="max-w-xl mx-auto mt-4 text-muted-foreground">
+        Create a standout resume with our professionally designed templates. Customize layouts, add
+        your experience, and download in minutes to impress employers and land your next job.
+      </p>
+      <ResumeProvider>
+        <Library />
+      </ResumeProvider>
     </div>
   )
 }
-
-//https://word.cloud.microsoft/create/en/resume-templates/

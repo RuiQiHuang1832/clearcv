@@ -1,4 +1,4 @@
-import { layoutMap } from '@/app/(marketing)/templates/template-library/Basic'
+import { layoutMap } from '@/app/(marketing)/templates/template-library/BasicLayout/Basic'
 import { type ContentTitle } from '@/app/editor/ContentList'
 import { Separator } from '@/components/ui/separator'
 import { Stack } from '@/components/ui/stack'
