@@ -1,4 +1,3 @@
-import Theme from '@/components/common/Theme'
 import { Button } from '@/components/ui/button'
 import { Stack } from '@/components/ui/stack'
 import Image from 'next/image'
@@ -15,7 +14,7 @@ export default function Navigation() {
           <Link href="/resume/1">
             <Button size="lg">Start Building</Button>
           </Link>
-          <Theme></Theme>
+          {/* <Theme></Theme> */}
         </Stack>
       </Stack>
     </div>
