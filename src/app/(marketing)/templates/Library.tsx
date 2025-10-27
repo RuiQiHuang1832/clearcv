@@ -57,7 +57,7 @@ export default function Library() {
 
   const router = useRouter()
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 py-20 gap-4 gap-y-10">
+    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 py-20 gap-8 gap-y-10">
       {templates.map((template) => (
         <Stack
           className="group cursor-pointer"
@@ -73,9 +73,9 @@ export default function Library() {
             router.push('/resume/1')
           }}
         >
-          <div className="border paper relative w-full aspect-[8.5/11] ">
+          <div className=" border paper relative w-full aspect-3/4">
             <Image
-              className="object-contain"
+              className="object-fit "
               fill
               src={template.src}
               alt={template.alt}

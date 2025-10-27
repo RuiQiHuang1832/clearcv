@@ -198,7 +198,7 @@ export default function Preview() {
       observers.forEach((o) => o.disconnect())
     }
   }, [isFitting, pages.length, PAGE_BOUNDARY, SHRINK_HYSTERESIS, blocks.length])
-
+  console.log('We are rendering basic from Preview')
   // --- Render ---
   return (
     <Stack direction="col" align="center" className="w-full" gap={6}>

@@ -95,7 +95,9 @@
     ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
     ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
   ],
-
+  "files.associations": {
+    "**/templates/**/*.ts": "typescript"
+  },
   // Auto-close settings
   "auto-close-tag.activationOnLanguage": [
     "xml",

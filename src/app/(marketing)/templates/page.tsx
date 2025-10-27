@@ -2,7 +2,7 @@ import { ResumeProvider } from '@/app/(editor)/editor/resume-store'
 import Library from '@/app/(marketing)/templates/Library'
 export default function TemplatesPage() {
   return (
-    <div className=" mx-auto">
+    <div className="mt-5 mx-auto">
       <h1>Resume Templates</h1>
       <p className="max-w-xl mx-auto mt-4 text-muted-foreground">
         Create a standout resume with our professionally designed templates. Customize layouts, add
