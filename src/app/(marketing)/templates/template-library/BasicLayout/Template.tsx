@@ -32,7 +32,7 @@ export default function Template(props: TemplateProps) {
         {!normalTitle ? <strong>{title}</strong> : <div>{title}</div>}
         {subtitle && <em className="text-nowrap">, {subtitle}</em>}
         <article
-          className="description"
+          className="basic description"
           dangerouslySetInnerHTML={{
             __html: DOMPurify.sanitize(description || ''),
           }}

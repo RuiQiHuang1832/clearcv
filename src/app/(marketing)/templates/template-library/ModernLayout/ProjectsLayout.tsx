@@ -1,5 +1,5 @@
-import Template from './Template'
 import { EntryOf } from '@/app/editor/types'
+import Template from './Template'
 type ProjectsLayoutProps = Partial<EntryOf<'Projects'>>
 
 export default function ProjectsLayout({ ...props }: ProjectsLayoutProps) {

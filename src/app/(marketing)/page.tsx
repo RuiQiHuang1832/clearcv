@@ -5,14 +5,14 @@ import Link from 'next/link'
 export default function Home() {
   return (
     <div className="text-center min-h-screen">
-      <div className="pointer-events-none ">
+      <div className="pointer-events-none">
         <div className="relative">
           <Image
             draggable={false}
             src="/top-grid.svg"
             alt="Background"
             fill
-            className="z-auto !w-[90%] mx-auto !h-[350px] opacity-50 object-fit    [mask-image:linear-gradient(to_bottom,white_70%,transparent_100%),linear-gradient(to_left,white_70%,transparent_100%),linear-gradient(to_right,white_70%,transparent_100%)]
+            className="-z-1 !w-[90%] mx-auto !h-[350px]  object-fit   [mask-image:linear-gradient(to_bottom,white_70%,transparent_100%),linear-gradient(to_left,white_70%,transparent_100%),linear-gradient(to_right,white_70%,transparent_100%)]
     [mask-composite:intersect] [-webkit-mask-composite:destination-in]
     [mask-repeat:no-repeat] [mask-size:100%_90%]"
           />
@@ -22,7 +22,7 @@ export default function Home() {
           src="/bot-grid.svg"
           alt="Background"
           fill
-          className="z-auto mx-auto !h-[100vh] object-cover opacity-50 object-center translate-y-20 [mask-image:linear-gradient(to_top,white_0%,transparent_100%),linear-gradient(to_left,white_60%,transparent_100%),linear-gradient(to_right,white_60%,transparent_100%)]
+          className=" mx-auto !h-[100vh] object-cover object-center translate-y-20 [mask-image:linear-gradient(to_top,white_0%,transparent_100%),linear-gradient(to_left,white_60%,transparent_100%),linear-gradient(to_right,white_60%,transparent_100%)]
     [mask-composite:intersect] [-webkit-mask-composite:destination-in]
     [mask-repeat:no-repeat] [mask-size:100%_100%] "
         />

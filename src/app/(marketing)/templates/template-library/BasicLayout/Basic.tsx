@@ -6,14 +6,8 @@ import { BookOpen, Briefcase, FolderGit2, Globe, Heart, Mail, MapPin, Phone } fr
 import { useEffect } from 'react'
 import { FaGithub, FaLinkedin, FaX } from 'react-icons/fa6'
 import { toast } from 'sonner'
+import { EducationLayout, ExperienceLayout, ProfileLayout, ProjectsLayout, SkillsLayout } from '.'
 import Section from './Section'
-import {
-  EducationLayout,
-  ExperienceLayout,
-  ProfileLayout,
-  ProjectsLayout,
-  SkillsLayout,
-} from './index'
 interface BasicProps extends Partial<EntryOf<'Main'>['data']> {
   firstPage?: boolean
   additionalFields?: AdditionalFieldId[] | undefined

@@ -5,7 +5,7 @@ export type BlockID = string
 export type EntryID = string
 
 export type Entry = BaseEntry & EntryData
-export type TemplateId = 'basic' | 'modern' | 'professional' | 'minimalist' | 'creative'
+export type TemplateId = 'Basic' | 'Modern' | 'Professional' | 'Minimalist' | 'Creative'
 
 export interface BaseEntry {
   id?: EntryID // optional because it will be generated if empty

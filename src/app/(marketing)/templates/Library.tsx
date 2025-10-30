@@ -22,32 +22,32 @@ const templates: TemplateList[] = [
   {
     src: resume_1,
     alt: 'Template_1',
-    name: 'basic',
+    name: 'Basic',
     description:
       'Clean single-column layout focused on clarity and structure — ideal for formal roles.',
   },
   {
     src: resume_2,
     alt: 'Template_2',
-    name: 'modern',
+    name: 'Modern',
     description: 'Refined two-column design with clear hierarchy and balanced typography.',
   },
   {
     src: resume_3,
     alt: 'Template_3',
-    name: 'professional',
+    name: 'Professional',
     description: 'Polished corporate style highlighting experience and achievements.',
   },
   {
     src: resume_4,
     alt: 'Template_4',
-    name: 'minimalist',
+    name: 'Minimalist',
     description: 'Simple, spacious design that prioritizes readability and elegance.',
   },
   {
     src: resume_5,
     alt: 'Template_5',
-    name: 'creative',
+    name: 'Creative',
     description: 'Vibrant, eye-catching layout with color accents for creative fields.',
   },
 ]

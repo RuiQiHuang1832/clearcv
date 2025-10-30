@@ -1,5 +1,5 @@
-import Template from './Template'
 import { EntryOf } from '@/app/editor/types'
+import Template from './Template'
 type ExperienceLayoutProps = Partial<EntryOf<'Experience'>>
 
 export default function ExperienceLayout({ ...props }: ExperienceLayoutProps) {

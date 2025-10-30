@@ -15,24 +15,24 @@ export default function Template(props: TemplateProps) {
   const { title, subtitle, startDate, endDate, location, description, normalTitle = false } = props
   const formattedStartDate = startDate
     ? new Date(startDate).toLocaleDateString('en-US', {
-        month: '2-digit',
+        month: 'short',
         year: 'numeric',
       })
     : ''
   const formattedEndDate = endDate
     ? new Date(endDate).toLocaleDateString('en-US', {
-        month: '2-digit',
+        month: 'short',
         year: 'numeric',
       })
     : ''
-
+  console.log('Rendering Modern Template')
   return (
     <Stack className="flex-nowrap" align="start" justify="between">
       <div className="flex-[3.5] ">
         {!normalTitle ? <strong>{title}</strong> : <div>{title}</div>}
-        {subtitle && <em className="text-nowrap">, {subtitle}</em>}
+        {subtitle && <span className="text-nowrap">, {subtitle}</span>}
         <article
-          className="description"
+          className="description modern"
           dangerouslySetInnerHTML={{
             __html: DOMPurify.sanitize(description || ''),
           }}

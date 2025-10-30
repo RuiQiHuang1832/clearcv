@@ -1,5 +1,5 @@
-import Template from './Template'
 import { EntryOf } from '@/app/editor/types'
+import Template from './Template'
 type SkillsLayoutProps = Partial<EntryOf<'Skills'>>
 
 export default function SkillsLayout({ ...props }: SkillsLayoutProps) {

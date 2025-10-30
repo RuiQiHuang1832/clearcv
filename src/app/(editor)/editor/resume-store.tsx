@@ -34,7 +34,6 @@ type Action =
   | { type: 'main/removeField'; payload: { fieldId: AdditionalFieldId } }
   | { type: 'template/set'; payload: { templateId: TemplateId } }
 
-
 // Simple unique ID generator
 const makeId = (): string => crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
 
@@ -56,7 +55,7 @@ const initialState: ResumeState = {
   selectedEntryId: null,
   selectedBlockId: null,
   additionalFields: [],
-  templateId: 'basic',
+  templateId: 'Basic',
 }
 // Reducer function to handle state changes
 function reducer(state: ResumeState, action: Action): ResumeState {

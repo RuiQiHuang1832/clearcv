@@ -141,9 +141,6 @@ html {
   h6 {
     @apply text-base font-medium;
   }
-  /* p {
-    @apply leading-7;
-  } */
   small {
     @apply text-sm leading-none font-medium;
   }
@@ -157,7 +154,11 @@ html {
   }
 }
 
-article.description {
+article.description.basic {
+  @apply leading-5 tracking-tight;
+}
+
+article.description.modern {
   @apply leading-5 tracking-tight;
 }
 
@@ -182,7 +183,7 @@ article.description {
   scrollbar-width: none; /* Firefox */
 }
 .hide-scrollbar::-webkit-scrollbar {
-  display: none !important;  /* Safari and Chrome */
+  display: none !important; /* Safari and Chrome */
 }
 
 .ck-content {
@@ -205,6 +206,13 @@ article.description {
   --ck-inner-shadow: none !important;
   /* --ck-spacing-standard: 1.2rem !important; */
 }
+.ck.ck-button.ck-on,
+a.ck.ck-button.ck-on,
+.ck.ck-button:not(.ck-disabled):active,
+a.ck.ck-button:not(.ck-disabled):active {
+  background: #646565 !important;
+}
+
 /* Restores proper bullet point visibility in the editor */
 article > ul,
 div > ul {

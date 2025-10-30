@@ -1,11 +1,34 @@
 'use client'
-import Basic from '@/app/(marketing)/templates/template-library/BasicLayout/Basic'
+
 import { type ContentTitle } from '@/app/editor/ContentList'
 import { useResume } from '@/app/editor/resume-store'
-import { EntryOf } from '@/app/editor/types'
+import { type EntryOf, type TemplateId } from '@/app/editor/types'
 import { Paper } from '@/app/preview/Paper'
 import { Stack } from '@/components/ui/stack'
-import { startTransition, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import lazy from 'next/dynamic'
+import {
+  startTransition,
+  Suspense,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react'
+
+const Placeholder = () => (
+  <div className="p-4 text-center text-muted-foreground">Template coming soon...</div>
+)
+
+const templateComponents = {
+  Modern: lazy(() => import('@/app/(marketing)/templates').then((m) => ({ default: m.Modern }))),
+  Basic: lazy(() => import('@/app/(marketing)/templates').then((m) => ({ default: m.Basic }))),
+
+  // 👇 Stub out missing ones
+  Professional: lazy(() => Promise.resolve({ default: Placeholder })),
+  Minimalist: lazy(() => Promise.resolve({ default: Placeholder })),
+  Creative: lazy(() => Promise.resolve({ default: Placeholder })),
+}
 
 export default function Preview() {
   const { state } = useResume()
@@ -198,7 +221,15 @@ export default function Preview() {
       observers.forEach((o) => o.disconnect())
     }
   }, [isFitting, pages.length, PAGE_BOUNDARY, SHRINK_HYSTERESIS, blocks.length])
-  console.log('We are rendering basic from Preview')
+  console.log(`We are rendering ${state.templateId} from Preview`)
+  const Template = state.templateId ? templateComponents[state.templateId as TemplateId] : null
+  if (!Template) {
+    return (
+      <div className="p-4 text-center text-red-500">
+        Something went wrong. No template exists for this format.
+      </div>
+    )
+  }
   // --- Render ---
   return (
     <Stack direction="col" align="center" className="w-full" gap={6}>
@@ -221,25 +252,31 @@ export default function Preview() {
               }}
               className="h-full "
             >
-              <Basic
-                firstPage={i === 0}
-                additionalFields={state?.additionalFields}
-                name={main?.name}
-                title={main?.title}
-                email={main?.email}
-                phone={main?.phone}
-                location={main?.location}
-                website={main?.website}
-                linkedin={main?.linkedin}
-                visaStatus={main?.visaStatus}
-                maritalStatus={main?.maritalStatus}
-                portfolio={main?.portfolio}
-                twitter={main?.twitter}
-                blog={main?.blog}
-                github={main?.github}
-                blocks={pages[i]?.blocks}
-                data={pages[i]?.data}
-              />
+              <Suspense
+                fallback={
+                  <div className="p-4 text-center text-muted-foreground">Loading template...</div>
+                }
+              >
+                <Template
+                  firstPage={i === 0}
+                  additionalFields={state?.additionalFields}
+                  name={main?.name}
+                  title={main?.title}
+                  email={main?.email}
+                  phone={main?.phone}
+                  location={main?.location}
+                  website={main?.website}
+                  linkedin={main?.linkedin}
+                  visaStatus={main?.visaStatus}
+                  maritalStatus={main?.maritalStatus}
+                  portfolio={main?.portfolio}
+                  twitter={main?.twitter}
+                  blog={main?.blog}
+                  github={main?.github}
+                  blocks={pages[i]?.blocks}
+                  data={pages[i]?.data}
+                />
+              </Suspense>
             </div>
           </Paper>
         )
