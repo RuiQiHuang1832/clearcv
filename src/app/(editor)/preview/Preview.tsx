@@ -9,13 +9,14 @@ import lazy from 'next/dynamic'
 import {
   startTransition,
   Suspense,
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from 'react'
-
+import { toast } from 'sonner'
 const Placeholder = () => (
   <div className="p-4 text-center text-muted-foreground">Template coming soon...</div>
 )
@@ -221,7 +222,24 @@ export default function Preview() {
       observers.forEach((o) => o.disconnect())
     }
   }, [isFitting, pages.length, PAGE_BOUNDARY, SHRINK_HYSTERESIS, blocks.length])
-  console.log(`We are rendering ${state.templateId} from Preview`)
+
+  const TemplateWrapper = ({
+    children,
+    onLoad,
+  }: {
+    children: React.ReactNode
+    onLoad: () => void
+  }) => {
+    useEffect(() => {
+      onLoad()
+    }, [onLoad])
+
+    return <>{children}</>
+  }
+  const handleTemplateLoad = useCallback(() => {
+    toast.success(`${state.templateId} loaded successfully!`)
+  }, [state.templateId])
+
   const Template = state.templateId ? templateComponents[state.templateId as TemplateId] : null
   if (!Template) {
     return (
@@ -230,6 +248,7 @@ export default function Preview() {
       </div>
     )
   }
+
   // --- Render ---
   return (
     <Stack direction="col" align="center" className="w-full" gap={6}>
@@ -257,25 +276,27 @@ export default function Preview() {
                   <div className="p-4 text-center text-muted-foreground">Loading template...</div>
                 }
               >
-                <Template
-                  firstPage={i === 0}
-                  additionalFields={state?.additionalFields}
-                  name={main?.name}
-                  title={main?.title}
-                  email={main?.email}
-                  phone={main?.phone}
-                  location={main?.location}
-                  website={main?.website}
-                  linkedin={main?.linkedin}
-                  visaStatus={main?.visaStatus}
-                  maritalStatus={main?.maritalStatus}
-                  portfolio={main?.portfolio}
-                  twitter={main?.twitter}
-                  blog={main?.blog}
-                  github={main?.github}
-                  blocks={pages[i]?.blocks}
-                  data={pages[i]?.data}
-                />
+                <TemplateWrapper onLoad={handleTemplateLoad}>
+                  <Template
+                    firstPage={i === 0}
+                    additionalFields={state?.additionalFields}
+                    name={main?.name}
+                    title={main?.title}
+                    email={main?.email}
+                    phone={main?.phone}
+                    location={main?.location}
+                    website={main?.website}
+                    linkedin={main?.linkedin}
+                    visaStatus={main?.visaStatus}
+                    maritalStatus={main?.maritalStatus}
+                    portfolio={main?.portfolio}
+                    twitter={main?.twitter}
+                    blog={main?.blog}
+                    github={main?.github}
+                    blocks={pages[i]?.blocks}
+                    data={pages[i]?.data}
+                  />
+                </TemplateWrapper>
               </Suspense>
             </div>
           </Paper>

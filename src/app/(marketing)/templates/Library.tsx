@@ -6,11 +6,21 @@ import resume_2 from '@/assets/templates/resume_2.png'
 import resume_3 from '@/assets/templates/resume_3.png'
 import resume_4 from '@/assets/templates/resume_4.png'
 import resume_5 from '@/assets/templates/resume_5.png'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog'
 import { Label } from '@/components/ui/label'
 import { Stack } from '@/components/ui/stack'
-import { capitalize } from 'lodash'
 import Image, { type StaticImageData } from 'next/image'
 import { useRouter } from 'next/navigation'
+import React from 'react'
 type TemplateList = {
   src: StaticImageData
   alt: string
@@ -56,42 +66,70 @@ export default function Library() {
   const { dispatch } = useResume()
 
   const router = useRouter()
+
+  const AlertD = ({
+    children,
+    template,
+  }: Readonly<{
+    children: React.ReactNode
+    template: TemplateList
+  }>) => {
+    return (
+      <AlertDialog>
+        <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Apply the {template.name} template to your resume? </AlertDialogTitle>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={() => {
+                dispatch({
+                  type: 'template/set',
+                  payload: { templateId: template.name },
+                })
+                router.push('/resume/1')
+              }}
+            >
+              Apply Template
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    )
+  }
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 py-20 gap-8 gap-y-10">
       {templates.map((template) => (
-        <Stack
-          className="group cursor-pointer"
-          key={template.alt}
-          direction="col"
-          align="center"
-          gap={2}
-          onClick={() => {
-            dispatch({
-              type: 'template/set',
-              payload: { templateId: template.name },
-            })
-            router.push('/resume/1')
-          }}
-        >
-          <div className=" border paper relative w-full aspect-3/4">
-            <Image
-              className="object-fit "
-              fill
-              src={template.src}
-              alt={template.alt}
-              id={template.alt}
-            />
-            <div
-              className="pointer-events-none absolute inset-0
+        <AlertD key={template.name} template={template}>
+          <Stack
+            className="group cursor-pointer"
+            key={template.alt}
+            direction="col"
+            align="center"
+            gap={2}
+          >
+            <div className=" border paper relative w-full aspect-3/4">
+              <Image
+                className="object-fit "
+                fill
+                src={template.src}
+                alt={template.alt}
+                id={template.alt}
+              />
+              <div
+                className="pointer-events-none absolute inset-0
                  bg-[#1b222c2a] opacity-0 transition-opacity duration-300
                  group-hover:opacity-100"
-            />
-          </div>
-          <Label htmlFor={template.alt} className="mt-2 text-center group-hover:underline">
-            {capitalize(template.name)}
-          </Label>
-          <p className=" text-muted-foreground line-clamp-2">{template.description}</p>
-        </Stack>
+              />
+            </div>
+            <Label htmlFor={template.alt} className="mt-2 text-center group-hover:underline">
+              {template.name}
+            </Label>
+            <p className=" text-muted-foreground line-clamp-2">{template.description}</p>
+          </Stack>
+        </AlertD>
       ))}
     </div>
   )

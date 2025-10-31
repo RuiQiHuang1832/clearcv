@@ -27,15 +27,18 @@ export default function Home() {
     [mask-repeat:no-repeat] [mask-size:100%_100%] "
         />
       </div>
-      <Stack direction="col" className="space-y-5">
+      <Stack direction="col" className="space-y-3">
         <h1 className="md:text-6xl text-5xl max-w-[20ch] mx-auto leading-tight">
           Build a clean, <span className="text-[#BD9F65]">ATS-friendly</span> resume in minutes.
         </h1>
-
-        <p className="text-muted-foreground">
-          No fluff. Just a focused builder with instant preview and on-click PDF export. No sign-up
-          required. <span className="text-[#799C72]">Oh, and it&apos;s free</span>.
+        <p className="text-muted-foreground max-w-[65ch] mx-auto">
+          No fluff — just a focused builder that’s fast, clean, and intuitive. Edit live as you go,
+          fine-tune your layout, and export your resume instantly.
         </p>
+        <p className="text-muted-foreground">
+          <span className="text-[#799C72]">It’s free forever</span> — no account required.
+        </p>
+
         <Stack>
           <Link href="/resume/1">
             <Button size="lg">Start Building</Button>

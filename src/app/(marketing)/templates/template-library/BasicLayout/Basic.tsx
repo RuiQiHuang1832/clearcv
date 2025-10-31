@@ -3,9 +3,7 @@ import { AdditionalFieldId } from '@/app/editor/data/fields'
 import { EntryOf } from '@/app/editor/types'
 import { Stack } from '@/components/ui/stack'
 import { BookOpen, Briefcase, FolderGit2, Globe, Heart, Mail, MapPin, Phone } from 'lucide-react'
-import { useEffect } from 'react'
 import { FaGithub, FaLinkedin, FaX } from 'react-icons/fa6'
-import { toast } from 'sonner'
 import { EducationLayout, ExperienceLayout, ProfileLayout, ProjectsLayout, SkillsLayout } from '.'
 import Section from './Section'
 interface BasicProps extends Partial<EntryOf<'Main'>['data']> {
@@ -52,9 +50,6 @@ const optionalFields = [
 ] as const
 export default function Basic({ ...props }: BasicProps) {
   const { blocks, data, firstPage = false } = props
-  useEffect(() => {
-    toast.info('Loaded Basic Layout')
-  }, [])
   console.log('Loaded Basic Layout')
 
   return (

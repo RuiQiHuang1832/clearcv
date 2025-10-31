@@ -3,12 +3,10 @@ import { AdditionalFieldId } from '@/app/editor/data/fields'
 import { EntryOf } from '@/app/editor/types'
 import { Stack } from '@/components/ui/stack'
 import { BookOpen, Briefcase, FolderGit2, Globe, Heart, Mail, MapPin, Phone } from 'lucide-react'
-import { useEffect } from 'react'
 import { FaGithub, FaLinkedin, FaX } from 'react-icons/fa6'
-import { toast } from 'sonner'
 import { EducationLayout, ExperienceLayout, ProfileLayout, ProjectsLayout, SkillsLayout } from '.'
 import Section from './Section'
-interface BasicProps extends Partial<EntryOf<'Main'>['data']> {
+interface ModernProps extends Partial<EntryOf<'Main'>['data']> {
   firstPage?: boolean
   additionalFields?: AdditionalFieldId[] | undefined
   blocks: ContentTitle[]
@@ -50,11 +48,9 @@ const optionalFields = [
   'blog',
   'github',
 ] as const
-export default function Modern({ ...props }: BasicProps) {
+export default function Modern({ ...props }: ModernProps) {
   const { blocks, data, firstPage = false } = props
-  useEffect(() => {
-    toast.info('Modern Layout is under development. Some features may not work as expected.')
-  }, [])
+
   return (
     <Stack direction="col" align="start" gap={1}>
       {firstPage && (
