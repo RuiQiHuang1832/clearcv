@@ -18,6 +18,7 @@ import {
 } from '@/components/ui/alert-dialog'
 import { Label } from '@/components/ui/label'
 import { Stack } from '@/components/ui/stack'
+import { AlertDialogDescription } from '@radix-ui/react-alert-dialog'
 import Image, { type StaticImageData } from 'next/image'
 import { useRouter } from 'next/navigation'
 import React from 'react'
@@ -79,7 +80,11 @@ export default function Library() {
         <AlertDialogTrigger asChild>{children}</AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Apply the {template.name} template to your resume? </AlertDialogTitle>
+            <AlertDialogTitle>Apply Template</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to apply the&nbsp;
+              <strong className="text-[#6F839F]">{template.name}</strong> template to your resume?
+            </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
@@ -112,11 +117,13 @@ export default function Library() {
           >
             <div className=" border paper relative w-full aspect-3/4">
               <Image
+                priority
                 className="object-fit "
                 fill
                 src={template.src}
                 alt={template.alt}
                 id={template.alt}
+                sizes="(max-width: 768px) 100vw, 500px"
               />
               <div
                 className="pointer-events-none absolute inset-0
