@@ -1,3 +1,4 @@
+import { AnnouncementBar } from '@/components/common/AnnouncementBar'
 import { Toaster } from '@/components/ui/sonner'
 import { ThemeProvider } from '@/components/ui/theme-provider'
 import { GeistSans } from 'geist/font/sans'
@@ -34,6 +35,8 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
+          <AnnouncementBar />
+
           {children}
           <Toaster richColors />
         </ThemeProvider>
