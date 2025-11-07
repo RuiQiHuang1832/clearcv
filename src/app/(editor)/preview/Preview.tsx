@@ -16,7 +16,6 @@ import {
   useRef,
   useState,
 } from 'react'
-import { toast } from 'sonner'
 const Placeholder = () => (
   <div className="p-4 text-center text-muted-foreground">Template coming soon...</div>
 )
@@ -24,7 +23,7 @@ const Placeholder = () => (
 const templateComponents = {
   Modern: lazy(() => import('@/app/(marketing)/templates').then((m) => ({ default: m.Modern }))),
   Basic: lazy(() => import('@/app/(marketing)/templates').then((m) => ({ default: m.Basic }))),
-
+  Classic: lazy(() => import('@/app/(marketing)/templates').then((m) => ({ default: m.Classic }))),
   // 👇 Stub out missing ones
   Professional: lazy(() => Promise.resolve({ default: Placeholder })),
   Minimalist: lazy(() => Promise.resolve({ default: Placeholder })),
@@ -237,7 +236,7 @@ export default function Preview() {
     return <>{children}</>
   }
   const handleTemplateLoad = useCallback(() => {
-    toast.success(`${state.templateId} loaded successfully!`)
+    // toast.success(`${state.templateId} loaded successfully!`)
   }, [state.templateId])
 
   const Template = state.templateId ? templateComponents[state.templateId as TemplateId] : null

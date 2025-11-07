@@ -168,6 +168,10 @@ article.description.modern {
   @apply leading-5 tracking-tight;
 }
 
+article.description.classic {
+  @apply text-base leading-5 tracking-tight;
+}
+
 .fade-up {
   opacity: 0;
   transform: translateY(20px);
@@ -253,4 +257,13 @@ div > ul {
   background: white;
   border-radius: 2px;
   box-shadow: var(--paper-shadow);
+}
+
+.text-trim {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+
+strong {
+  font-weight: 700;
 }

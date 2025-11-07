@@ -1,6 +1,6 @@
 import { type ContentTitle } from '@/app/editor/ContentList'
 import { Stack } from '@/components/ui/stack'
-import { layoutMap } from './Modern'
+import { layoutMap } from './PageLayout'
 interface SectionProps {
   data?: Record<string, string | Date>[]
   block: ContentTitle

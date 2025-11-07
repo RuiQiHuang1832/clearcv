@@ -55,6 +55,15 @@ export default function Education({ children, entryId, onSubmit }: ContentProps)
                 onChange={(date) => updateField('endDate', date)}
                 label="End Date"
               />
+              <Stack className="w-fit" gap={3}>
+                <Label htmlFor="location">Location</Label>
+                <Input
+                  value={form.location || ''}
+                  onChange={handleChange}
+                  placeholder="Enter your school location"
+                  id="location"
+                />
+              </Stack>
             </Stack>
 
             <Stack className="w-full" gap={3}>

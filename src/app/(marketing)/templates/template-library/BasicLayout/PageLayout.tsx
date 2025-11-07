@@ -6,7 +6,7 @@ import { BookOpen, Briefcase, FolderGit2, Globe, Heart, Mail, MapPin, Phone } fr
 import { FaGithub, FaLinkedin, FaX } from 'react-icons/fa6'
 import { EducationLayout, ExperienceLayout, ProfileLayout, ProjectsLayout, SkillsLayout } from '.'
 import Section from './Section'
-interface ModernProps extends Partial<EntryOf<'Main'>['data']> {
+interface PageLayoutProps extends Partial<EntryOf<'Main'>['data']> {
   firstPage?: boolean
   additionalFields?: AdditionalFieldId[] | undefined
   blocks: ContentTitle[]
@@ -48,31 +48,31 @@ const optionalFields = [
   'blog',
   'github',
 ] as const
-export default function Modern({ ...props }: ModernProps) {
+export default function PageLayout({ ...props }: PageLayoutProps) {
   const { blocks, data, firstPage = false } = props
 
   return (
-    <Stack direction="col" align="start" gap={1}>
+    <Stack direction="col" gap={1}>
       {firstPage && (
         <>
-          <h2 className="font-bold pb-0">{props.name}</h2>
-          <p className="text-xl">{props.title}</p>
-          <Stack justify="start" className="mt-3 flex-wrap gap-x-3 text-sm">
+          <h3 className="font-bold">{props.name}</h3>
+          <p className="text-lg">{props.title}</p>
+          <Stack justify="center" className="mt-3 flex-wrap gap-x-3 text-sm">
             {requiredFields.map((key) => {
               const Icon = iconMap[key]
               return (
-                <Stack key={key} gap={2} align="center" className="flex-nowrap ">
+                <span key={key} className="flex items-center gap-2">
                   <Icon size={16} /> {props[key]}
-                </Stack>
+                </span>
               )
             })}
             {optionalFields.map((key) => {
               const Icon = iconMap[key]
               return (
                 props.additionalFields?.includes(key) && (
-                  <Stack key={key} gap={2} align="center" className="flex-nowrap ">
+                  <span key={key} className="flex items-center gap-2">
                     <Icon size={16} /> {props[key]}
-                  </Stack>
+                  </span>
                 )
               )
             })}

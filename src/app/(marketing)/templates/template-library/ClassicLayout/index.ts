@@ -1,0 +1,5 @@
+export { default as EducationLayout } from './EducationLayout'
+export { default as ExperienceLayout } from './ExperienceLayout'
+export { default as ProfileLayout } from './ProfileLayout'
+export { default as ProjectsLayout } from './ProjectsLayout'
+export { default as SkillsLayout } from './SkillsLayout'

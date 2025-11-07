@@ -12,9 +12,9 @@ export default function Home() {
             src="/top-grid.svg"
             alt="Background"
             fill
-            className="-z-1 !w-[90%] mx-auto !h-[350px]  object-fit   [mask-image:linear-gradient(to_bottom,white_70%,transparent_100%),linear-gradient(to_left,white_70%,transparent_100%),linear-gradient(to_right,white_70%,transparent_100%)]
+            className="-z-1 !w-[90%] mx-auto !h-[320px]  object-fit   [mask-image:linear-gradient(to_top,white_10%,transparent_100%),linear-gradient(to_bottom,white_50%,transparent_100%),linear-gradient(to_left,white_70%,transparent_100%),linear-gradient(to_right,white_70%,transparent_100%)]
     [mask-composite:intersect] [-webkit-mask-composite:destination-in]
-    [mask-repeat:no-repeat] [mask-size:100%_90%]"
+    [mask-repeat:no-repeat] [mask-size:100%_100%]"
           />
         </div>
         <Image

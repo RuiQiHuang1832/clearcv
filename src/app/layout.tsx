@@ -4,7 +4,7 @@ import { GeistSans } from 'geist/font/sans'
 import type { Metadata } from 'next'
 import './globals.css'
 export const metadata: Metadata = {
-  title: 'ClearCV',
+  title: 'ClearCV: Free Online Resume Builder | ATS-Friendly Templates',
   description: 'Form-driven resume builder with live preview and ATS-friendly exports.',
   icons: {
     icon: [

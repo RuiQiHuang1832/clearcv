@@ -1,7 +1,7 @@
-import { layoutMap } from '@/app/(marketing)/templates/template-library/BasicLayout/Basic'
 import { type ContentTitle } from '@/app/editor/ContentList'
 import { Separator } from '@/components/ui/separator'
 import { Stack } from '@/components/ui/stack'
+import { layoutMap } from './PageLayout'
 interface SectionProps {
   data?: Record<string, string | Date>[]
   block: ContentTitle
