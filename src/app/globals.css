@@ -169,7 +169,7 @@ article.description.modern {
 }
 
 article.description.classic {
-  @apply text-base leading-5 tracking-tight;
+  @apply text-base leading-5 tracking-normal;
 }
 
 .fade-up {
@@ -216,6 +216,7 @@ article.description.classic {
   --ck-inner-shadow: none !important;
   /* --ck-spacing-standard: 1.2rem !important; */
 }
+.ck.ck-dropdown__panel,
 .ck.ck-button.ck-on,
 a.ck.ck-button.ck-on,
 .ck.ck-button:not(.ck-disabled):active,

@@ -41,30 +41,27 @@ export default function Template(props: TemplateProps) {
     <div className={` ${layout != 'Profile' && `ms-4`}`}>
       <Stack>
         <div>
-          <div className={`tracking-wider ${!normalTitle && `font-bold`} text-base text-trim my-1`}>
+          <div
+            className={`tracking-normal ${!normalTitle && `font-bold`} text-base text-trim my-1`}
+          >
             {title}
           </div>
           {subtitle && <div className="text-nowrap italic text-[15px]">{subtitle}</div>}
         </div>
         {(startDate || endDate || location) && (
-          <Stack
-            direction="col"
-            className={`flex-[1] text-base ${layout == 'Experience' && 'flex-col-reverse'}`}
-            align="end"
-            gap={0}
-          >
-            {location && (
-              <div className={`text-right ${layout != 'Experience' ? 'text-trim my-1' : 'italic'}`}>
-                <span className="break-words ">{location}</span>
-              </div>
-            )}
-            <div className={`${layout == 'Experience' ? 'text-trim my-1' : 'italic'}`}>
+          <Stack direction="col" className={`flex-[1] text-base`} align="end" gap={0}>
+            <div className={`text-trim my-1`}>
               {formattedStartDate && formattedEndDate
                 ? `${formattedStartDate} - ${formattedEndDate}`
                 : formattedStartDate && !formattedEndDate
                 ? `${formattedStartDate} - Present`
                 : formattedStartDate || formattedEndDate}
             </div>
+            {location && (
+              <div className={`text-right text-trim my-1`}>
+                <span className="break-words ">{location}</span>
+              </div>
+            )}
           </Stack>
         )}
       </Stack>

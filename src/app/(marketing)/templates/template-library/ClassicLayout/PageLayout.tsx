@@ -38,20 +38,6 @@ export const layoutMap: Partial<
   Projects: ProjectsLayout,
 }
 
-// const iconMap = {
-//   email: Mail,
-//   phone: Phone,
-//   location: MapPin,
-//   website: Globe,
-//   linkedin: FaLinkedin,
-//   visaStatus: Briefcase,
-//   maritalStatus: Heart,
-//   portfolio: FolderGit2,
-//   twitter: FaX,
-//   blog: BookOpen,
-//   github: FaGithub,
-// }
-
 const requiredFields = ['email', 'phone', 'location'] as const
 const optionalFields = [
   'website',

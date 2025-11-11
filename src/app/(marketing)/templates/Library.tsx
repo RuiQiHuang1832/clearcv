@@ -27,7 +27,7 @@ import React from 'react'
 type TemplateList = {
   src: StaticImageData
   alt: string
-  name: TemplateId
+  name: TemplateId | 'Professional (Upcoming)' | 'Minimalist (Upcoming)' | 'Creative (Upcoming)'
   description: string
 }
 
@@ -49,25 +49,24 @@ const templates: TemplateList[] = [
     src: resume_6,
     alt: 'Template_Classic',
     name: 'Classic',
-    description:
-      'Elegant and efficient — a proven one-page design that highlights experience.',
+    description: 'Elegant and efficient — a proven one-page design that highlights experience.',
   },
   {
     src: resume_3,
     alt: 'Template_Professional',
-    name: 'Professional',
+    name: 'Professional (Upcoming)',
     description: 'Polished corporate style highlighting experience and achievements.',
   },
   {
     src: resume_4,
     alt: 'Template_Minimalist',
-    name: 'Minimalist',
+    name: 'Minimalist (Upcoming)',
     description: 'Simple, spacious design that prioritizes readability and elegance.',
   },
   {
     src: resume_5,
     alt: 'Template_Creative',
-    name: 'Creative',
+    name: 'Creative (Upcoming)',
     description: 'Vibrant, eye-catching layout with color accents for creative fields.',
   },
 ]
