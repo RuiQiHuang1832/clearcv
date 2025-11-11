@@ -27,7 +27,7 @@ import React from 'react'
 type TemplateList = {
   src: StaticImageData
   alt: string
-  name: TemplateId | 'Professional (Upcoming)' | 'Minimalist (Upcoming)' | 'Creative (Upcoming)'
+  name: TemplateId
   description: string
 }
 
@@ -54,19 +54,19 @@ const templates: TemplateList[] = [
   {
     src: resume_3,
     alt: 'Template_Professional',
-    name: 'Professional (Upcoming)',
+    name: 'Professional',
     description: 'Polished corporate style highlighting experience and achievements.',
   },
   {
     src: resume_4,
     alt: 'Template_Minimalist',
-    name: 'Minimalist (Upcoming)',
+    name: 'Minimalist',
     description: 'Simple, spacious design that prioritizes readability and elegance.',
   },
   {
     src: resume_5,
     alt: 'Template_Creative',
-    name: 'Creative (Upcoming)',
+    name: 'Creative',
     description: 'Vibrant, eye-catching layout with color accents for creative fields.',
   },
 ]
@@ -140,7 +140,12 @@ export default function Library() {
               />
             </div>
             <Label htmlFor={template.alt} className="mt-2 text-center group-hover:underline">
-              {template.name}
+              {template.name}{' '}
+              {template.name.includes('Professional') ||
+              template.name.includes('Minimalist') ||
+              template.name.includes('Creative')
+                ? '(Upcoming)'
+                : ''}
             </Label>
             <p className=" text-muted-foreground line-clamp-2">{template.description}</p>
           </Stack>
