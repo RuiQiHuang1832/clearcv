@@ -28,7 +28,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${GeistSans.variable} ${GeistSans.className}`}
     >
-      <body className="antialiased">
+      <body className="antialiased ">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"

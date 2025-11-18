@@ -1,4 +1,7 @@
 {
+  "workbench.colorCustomizations": {
+    "editor.wordHighlightBackground": "#00000000",
+  },
   // Editor settings
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
@@ -11,7 +14,7 @@
   "editor.insertSpaces": true,
   "editor.detectIndentation": false,
   "editor.bracketPairColorization.enabled": true,
-  "editor.guides.bracketPairs": true,
+  "editor.guides.bracketPairs": false,
   "editor.minimap.enabled": false,
   "editor.wordWrap": "on",
 

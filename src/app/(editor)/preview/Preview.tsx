@@ -21,9 +21,9 @@ const Placeholder = () => (
 )
 
 const templateComponents = {
-  Modern: lazy(() => import('@/app/(marketing)/templates').then((m) => ({ default: m.Modern }))),
-  Basic: lazy(() => import('@/app/(marketing)/templates').then((m) => ({ default: m.Basic }))),
-  Classic: lazy(() => import('@/app/(marketing)/templates').then((m) => ({ default: m.Classic }))),
+  Modern: lazy(() => import('@/app/(editor)/templates').then((m) => ({ default: m.Modern }))),
+  Basic: lazy(() => import('@/app/(editor)/templates').then((m) => ({ default: m.Basic }))),
+  Classic: lazy(() => import('@/app/(editor)/templates').then((m) => ({ default: m.Classic }))),
   // 👇 Stub out missing ones
   Professional: lazy(() => Promise.resolve({ default: Placeholder })),
   Minimalist: lazy(() => Promise.resolve({ default: Placeholder })),

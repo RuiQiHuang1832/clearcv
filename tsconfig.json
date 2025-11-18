@@ -21,6 +21,12 @@
       "@/app/*": ["./src/app/(editor)/*", "./src/app/*", "./src/app/(marketing)/*"]
     }
   },
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "src/app/(marketing)/templates/template-library/ModernLayout/index.js"],
+  "include": [
+    "next-env.d.ts",
+    "**/*.ts",
+    "**/*.tsx",
+    ".next/types/**/*.ts",
+    "src/app/(editor)/templates/template-library/ModernLayout/index.js"
+  ],
   "exclude": ["node_modules"]
 }

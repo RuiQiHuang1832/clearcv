@@ -1,6 +1,5 @@
 'use client'
 
-import { ResumeProvider } from '@/app/editor/resume-store'
 import EditorSkeleton from '@/app/skeleton/EditorSkeleton'
 import PreviewSkeleton from '@/app/skeleton/PreviewSkeleton'
 import { Button } from '@/components/ui/button'
@@ -67,14 +66,12 @@ export default function ResumeClient() {
 
       {/* Main area */}
       <div className="grid grid-cols-[650px_2fr] px-4 max-w-[97rem] mx-auto w-full overflow-hidden">
-        <ResumeProvider>
-          <aside className="overflow-y-auto hide-scrollbar">
-            <Editor />
-          </aside>
-          <div className="overflow-y-auto hide-scrollbar p-8 pt-0">
-            <Preview />
-          </div>
-        </ResumeProvider>
+        <aside className="overflow-y-auto hide-scrollbar">
+          <Editor />
+        </aside>
+        <div className="overflow-y-auto hide-scrollbar p-8 pt-0">
+          <Preview />
+        </div>
       </div>
     </Stack>
   )
