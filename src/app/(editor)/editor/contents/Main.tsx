@@ -2,7 +2,7 @@
 import { AddInputFieldSelect } from '@/app/editor/components/AddInputFieldSelect'
 import { type AdditionalFieldId, additionalFields, requiredFields } from '@/app/editor/data/fields'
 import { useEntryForm } from '@/app/editor/hooks/useEntryForm'
-import { useResume } from '@/app/editor/resume-store'
+import { useSelectedResume, useResume } from '@/app/editor/resume-store'
 import { type EntryOf } from '@/app/editor/types'
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -13,11 +13,12 @@ import { FaTrash } from 'react-icons/fa'
 import { type ContentProps, type Field } from './types'
 export default function Main({ children, entryId, onSubmit }: ContentProps) {
 
-  const { state, dispatch } = useResume()
-  const fieldsInState = state.resumes[state.selectedResumeId].additionalFields ?? []
+  const resume = useSelectedResume()
+  const { dispatch} = useResume()
+  const fieldsInState = resume.additionalFields ?? []
   const [fields, setFields] = useState<Field[]>([...requiredFields, ...additionalFields.filter((field) => fieldsInState.includes(field.id))])
 
-  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Main'>
+  const entry = resume.entriesById[entryId] as EntryOf<'Main'>
   const { form, handleChange, handleSubmit } = useEntryForm<'Main'>(
     entry,
     onSubmit

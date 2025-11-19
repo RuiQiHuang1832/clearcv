@@ -1,7 +1,7 @@
 'use client'
 
 import { type ContentTitle } from '@/app/editor/ContentList'
-import { useResume } from '@/app/editor/resume-store'
+import {  useSelectedResume } from '@/app/editor/resume-store'
 import { type EntryOf, type TemplateId } from '@/app/editor/types'
 import { Paper } from '@/app/preview/Paper'
 import { Stack } from '@/components/ui/stack'
@@ -31,32 +31,32 @@ const templateComponents = {
 }
 
 export default function Preview() {
-  const { state } = useResume()
-  const main = state.resumes[state.selectedResumeId].entriesById['main']
+  const resume = useSelectedResume()
+  const main = resume.entriesById['main']
     ?.data as EntryOf<'Main'>['data']
 
   // --- Derive ordered blocks & their data in display order ---
   const blocks = useMemo<ContentTitle[]>(
     () =>
-      state.resumes[state.selectedResumeId].blockOrder
-        .filter((id) => state.resumes[state.selectedResumeId].blocksById[id].title !== 'Main')
-        .map((id) => state.resumes[state.selectedResumeId].blocksById[id].title as ContentTitle),
+      resume.blockOrder
+        .filter((id) => resume.blocksById[id].title !== 'Main')
+        .map((id) => resume.blocksById[id].title as ContentTitle),
     [
-      state.resumes, state.selectedResumeId,
+      resume,
     ]
   )
   console.log('IN PREVIEW')
   const data = useMemo(() => {
-    const entriesKeyed = state.resumes[state.selectedResumeId].blockOrder
-      .filter((id) => state.resumes[state.selectedResumeId].blocksById[id].title !== 'Main')
-      .map((id) => ({ [id]: state.resumes[state.selectedResumeId].blocksById[id].entryIds }))
+    const entriesKeyed = resume.blockOrder
+      .filter((id) => resume.blocksById[id].title !== 'Main')
+      .map((id) => ({ [id]: resume.blocksById[id].entryIds }))
 
     return entriesKeyed.map((entry) => {
       const key = Object.keys(entry)[0]
-      return entry[key].map((eid) => state.resumes[state.selectedResumeId].entriesById[eid]?.data)
+      return entry[key].map((eid) => resume.entriesById[eid]?.data)
     })
   }, [
-    state.resumes, state.selectedResumeId,
+    resume,
   ])
 
   // --- Layout constants ---
@@ -241,11 +241,11 @@ export default function Preview() {
     return <>{children}</>
   }
   const handleTemplateLoad = useCallback(() => {
-    // toast.success(`${state.templateId} loaded successfully!`)
-  }, [state.resumes[state.selectedResumeId].templateId])
+    // toast.success(`${resume.templateId} loaded successfully!`)
+  }, [resume.templateId])
 
-  const Template = state.resumes[state.selectedResumeId].templateId
-    ? templateComponents[state.resumes[state.selectedResumeId].templateId as TemplateId]
+  const Template = resume.templateId
+    ? templateComponents[resume.templateId as TemplateId]
     : null
   if (!Template) {
     return (
@@ -285,7 +285,7 @@ export default function Preview() {
                 <TemplateWrapper onLoad={handleTemplateLoad}>
                   <Template
                     firstPage={i === 0}
-                    additionalFields={state.resumes[state.selectedResumeId]?.additionalFields}
+                    additionalFields={resume.additionalFields}
                     name={main?.name}
                     title={main?.title}
                     email={main?.email}

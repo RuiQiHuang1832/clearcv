@@ -1,11 +1,12 @@
 import { useDebounced } from '@/app/editor/hooks/useDebounced'
-import { useResume } from '@/app/editor/resume-store'
+import { useResume, useSelectedResume } from '@/app/editor/resume-store'
 import { type Entry, type EntryOf, type EntryType } from '@/app/editor/types'
 import { useEffect, useState } from 'react'
 
 export function useEntryForm<T extends EntryType>(entry: EntryOf<T>, onSubmit: (e: Entry) => void) {
   const { data } = entry
-  const { state, dispatch } = useResume()
+  const { dispatch } = useResume()
+  const resume = useSelectedResume()
 
   const [form, setForm] = useState<EntryOf<T>['data']>(data)
   const debouncedForm = useDebounced(form)
@@ -14,10 +15,10 @@ export function useEntryForm<T extends EntryType>(entry: EntryOf<T>, onSubmit: (
     const changes = { ...entry, data: debouncedForm }
     dispatch({
       type: 'entry/update',
-      payload: { entryId: state.resumes[state.selectedResumeId].selectedEntryId!, changes },
+      payload: { entryId: resume.selectedEntryId!, changes },
     })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedForm, state.resumes[state.selectedResumeId].selectedEntryId])
+  }, [debouncedForm, resume.selectedEntryId])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const latest = { ...form, [e.target.id]: e.target.value }

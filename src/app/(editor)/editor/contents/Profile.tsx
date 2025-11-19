@@ -1,5 +1,5 @@
 import { useEntryForm } from '@/app/editor/hooks/useEntryForm'
-import { useResume } from '@/app/editor/resume-store'
+import { useSelectedResume } from '@/app/editor/resume-store'
 import { type EntryOf } from '@/app/editor/types'
 import Ckeditor from '@/components/common/Ckeditor'
 import {
@@ -15,8 +15,8 @@ import { Stack } from '@/components/ui/stack'
 import { type ContentProps } from './types'
 
 export default function Profile({ children, entryId, onSubmit }: ContentProps) {
-  const { state } = useResume()
-  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Profile'>
+  const resume = useSelectedResume()
+  const entry = resume.entriesById[entryId] as EntryOf<'Profile'>
   const { form, setForm, handleSubmit } = useEntryForm<'Profile'>(entry, onSubmit)
 
   return (

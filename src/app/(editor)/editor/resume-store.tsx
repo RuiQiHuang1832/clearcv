@@ -11,7 +11,7 @@ import {
 } from '@/app/editor/types'
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
 
-const STORAGE_KEY = 'clearcv-state-v3'
+const STORAGE_KEY = 'clearcv-state-v5'
 
 type Action =
   | { type: 'block/add'; payload: { id?: BlockID; component: string; title: string } }
@@ -34,7 +34,9 @@ type Action =
   | { type: 'main/addField'; payload: { fieldId: AdditionalFieldId } }
   | { type: 'main/removeField'; payload: { fieldId: AdditionalFieldId } }
   | { type: 'template/set'; payload: { templateId: TemplateId } }
-  | { type: 'resume/setTitle'; payload: { title: string } }
+  | { type: 'resume/setTitle'; payload: { title: string; resumeId: string } }
+  | { type: 'resume/delete'; payload: { resumeId: string } }
+  | { type: 'resume/add' }
 
 // Simple unique ID generator
 const makeId = (): string => crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
@@ -60,12 +62,13 @@ const initialResumeState: ResumeState = {
   additionalFields: [],
   templateId: 'Basic',
 }
-
+const initialResumeID = makeId()
 const initialAppState: AppState = {
   resumes: {
-    resumeId1: initialResumeState,
+    [initialResumeID]: initialResumeState,
   },
-  selectedResumeId: 'resumeId1',
+  selectedResumeId: initialResumeID,
+  resumeList: [initialResumeID],
 }
 
 // Reducer function to handle state changes
@@ -322,7 +325,7 @@ function reducer(state: AppState, action: Action): AppState {
       }
     }
     case 'resume/setTitle': {
-      const resumeId = state.selectedResumeId
+      const { resumeId } = action.payload
       if (!resumeId) return state
       const resume = state.resumes[resumeId]
 
@@ -337,6 +340,42 @@ function reducer(state: AppState, action: Action): AppState {
           ...state.resumes,
           [resumeId]: updatedResume,
         },
+      }
+    }
+    case 'resume/delete': {
+      const { resumeId } = action.payload
+
+      // Remove from resumes
+      const { [resumeId]: _, ...restResumes } = state.resumes
+
+      // Remove from ordered list
+      const newList = state.resumeList.filter((id) => id !== resumeId)
+
+      // Determine the new selectedResumeId
+      let newSelectedId = state.selectedResumeId
+
+      if (state.selectedResumeId === resumeId) {
+        // If there are still resumes left, pick the first one
+        newSelectedId = newList.length > 0 ? newList[0] : null
+      }
+
+      return {
+        ...state,
+        resumes: restResumes,
+        resumeList: newList,
+        selectedResumeId: newSelectedId,
+      }
+    }
+    case 'resume/add': {
+      const id = makeId()
+      return {
+        ...state,
+        resumes: {
+          ...state.resumes,
+          [id]: initialResumeState,
+        },
+        selectedResumeId: id,
+        resumeList: [...state.resumeList, id],
       }
     }
 
@@ -363,6 +402,7 @@ export function ResumeProvider({ children }: { children: React.ReactNode }) {
   }, [state])
 
   const value = useMemo(() => ({ state, dispatch }), [state])
+
   return <ResumeCtx.Provider value={value}>{children}</ResumeCtx.Provider>
 }
 
@@ -371,4 +411,20 @@ export function useResume() {
   const ctx = useContext(ResumeCtx)
   if (!ctx) throw new Error('useResume must be used within <ResumeProvider>')
   return ctx
+}
+
+export function useSelectedResume() {
+  const { state } = useResume()
+  const id = state.selectedResumeId
+
+  if (!id) {
+    throw new Error('Fatal error. No resume selected')
+  }
+
+  const resume = state.resumes[id]
+  if (!resume) {
+    throw new Error('Selected resume does not exist')
+  }
+
+  return resume
 }

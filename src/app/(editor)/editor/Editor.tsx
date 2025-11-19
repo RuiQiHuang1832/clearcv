@@ -5,7 +5,7 @@ import { FiEdit3 } from 'react-icons/fi'
 import Block from '@/app/editor/Block'
 import { AddContentBtn } from '@/app/editor/components/AddContentBtn'
 import { componentMap, contents } from '@/app/editor/ContentList'
-import { useResume } from '@/app/editor/resume-store'
+import { useResume, useSelectedResume } from '@/app/editor/resume-store'
 import { EntryOf, type BlockID, type EntryID, type EntryType } from '@/app/editor/types'
 import EntrySkeleton from '@/app/skeleton/EntrySkeleton'
 import AlertD from '@/components/common/AlertDialog'
@@ -20,8 +20,8 @@ import { toast } from 'sonner'
 export default function Editor() {
   const [showContentEditor, setShowContentEditor] = useState(false)
   const [currentComponent, setCurrentComponent] = useState<EntryType>('')
-  const { state, dispatch } = useResume()
-
+  const { dispatch } = useResume()
+ const resume = useSelectedResume()
   const handleEntryClick = (component: EntryType, blockId: BlockID, entryId: EntryID) => {
     dispatch({
       type: 'entry/select',
@@ -59,8 +59,7 @@ export default function Editor() {
     ? componentMap[currentComponent as keyof typeof componentMap]
     : null
 
-  const main = state.resumes[state.selectedResumeId].entriesById['main']
-    ?.data as EntryOf<'Main'>['data']
+  const main = resume.entriesById['main']?.data as EntryOf<'Main'>['data']
 
   const [isPending, startTransition] = useTransition()
 
@@ -69,7 +68,7 @@ export default function Editor() {
       <Suspense fallback={<EntrySkeleton />}>
         <Stack>
           <ContentEditor
-            entryId={state.resumes[state.selectedResumeId].selectedEntryId!}
+            entryId={resume.selectedEntryId!}
             onSubmit={handleSave}
           >
             <Stack className="w-full mt-5" justify="end">
@@ -84,8 +83,8 @@ export default function Editor() {
                   description="Are you sure you want to delete this entry? You can no longer recover this once deleted."
                   onAction={() =>
                     handleRemoveEntry(
-                      state.resumes[state.selectedResumeId].selectedBlockId!,
-                      state.resumes[state.selectedResumeId].selectedEntryId!
+                      resume.selectedBlockId!,
+                      resume.selectedEntryId!
                     )
                   }
                   onActionTitle="Delete"
@@ -135,8 +134,8 @@ export default function Editor() {
         </CardContent>
       </Card>
       <Accordion type="single" collapsible className="w-full space-y-5">
-        {state.resumes[state.selectedResumeId].blockOrder.map((blockId) => {
-          const block = state.resumes[state.selectedResumeId].blocksById[blockId]
+        {resume.blockOrder.map((blockId) => {
+          const block = resume.blocksById[blockId]
           const item = contents.find((c) => c.component === block.component)
           if (!item) return null
           return (

@@ -9,7 +9,8 @@ export type TemplateId = 'Basic' | 'Classic' | 'Modern' | 'Professional' | 'Mini
 
 export interface AppState {
   resumes: Record<string, ResumeState>
-  selectedResumeId: string 
+  selectedResumeId: string | null
+  resumeList: string[]
 }
 
 export interface BaseEntry {
@@ -26,7 +27,7 @@ export interface Block {
 }
 
 export interface ResumeState {
-  title: string;
+  title: string
   blocksById: Record<BlockID, Block>
   entriesById: Record<EntryID, Entry> // stores all entries
   blockOrder: BlockID[] // overall order of blocks

@@ -1,5 +1,5 @@
 import { useEntryForm } from '@/app/editor/hooks/useEntryForm'
-import { useResume } from '@/app/editor/resume-store'
+import { useSelectedResume } from '@/app/editor/resume-store'
 import { EntryOf } from '@/app/editor/types'
 import Ckeditor from '@/components/common/Ckeditor'
 import { DatePicker } from '@/components/common/DatePicker'
@@ -10,8 +10,8 @@ import { Stack } from '@/components/ui/stack'
 import { type ContentProps } from './types'
 
 export default function Experience({ children, entryId, onSubmit }: ContentProps) {
-  const { state } = useResume()
-  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Experience'>
+  const resume = useSelectedResume()
+  const entry = resume.entriesById[entryId] as EntryOf<'Experience'>
   const { form, setForm, handleChange, updateField, handleSubmit } = useEntryForm<'Experience'>(
     entry,
     onSubmit

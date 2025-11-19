@@ -1,6 +1,6 @@
 'use client'
 import Draggable from '@/app/editor/Draggable'
-import { useResume } from '@/app/editor/resume-store'
+import { useResume, useSelectedResume } from '@/app/editor/resume-store'
 import AlertD from '@/components/common/AlertDialog'
 import { AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
 import { Button } from '@/components/ui/button'
@@ -16,10 +16,10 @@ interface ContentProps {
 }
 
 export default function Block({ blockId, title, icon, onEntryClick, component }: ContentProps) {
-  const { state, dispatch } = useResume()
-
+  const { dispatch } = useResume()
+  const resume = useSelectedResume()
   function renderEntries(entryId: EntryID) {
-    const entry = state.resumes[state.selectedResumeId].entriesById[entryId]
+    const entry = resume.entriesById[entryId]
     if (!entry) return null
     switch (entry.type) {
       case 'Profile':
@@ -57,10 +57,10 @@ export default function Block({ blockId, title, icon, onEntryClick, component }:
         </Stack>
       </AccordionTrigger>
       <AccordionContent className="flex flex-col text-balance px-6 pb-0  divide-y divide-border">
-        {state.resumes[state.selectedResumeId].blocksById[blockId].entryIds.length == 0 ? (
+        {resume.blocksById[blockId].entryIds.length == 0 ? (
           <div className="border-0">Add an entry to get started!</div>
         ) : (
-          state.resumes[state.selectedResumeId].blocksById[blockId].entryIds.map((entryId) => (
+          resume.blocksById[blockId].entryIds.map((entryId) => (
             <div
               key={entryId}
               onClick={() => onEntryClick(blockId, entryId)}

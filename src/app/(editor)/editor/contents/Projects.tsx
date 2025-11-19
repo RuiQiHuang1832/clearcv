@@ -1,4 +1,4 @@
-import { useResume } from '@/app/editor/resume-store'
+import { useSelectedResume } from '@/app/editor/resume-store'
 import { type EntryOf } from '@/app/editor/types'
 import Ckeditor from '@/components/common/Ckeditor'
 import { DatePicker } from '@/components/common/DatePicker'
@@ -10,8 +10,8 @@ import { type ContentProps } from './types'
 import { useEntryForm } from '@/app/editor/hooks/useEntryForm'
 
 export default function Projects({ children, entryId, onSubmit }: ContentProps) {
-  const { state } = useResume()
-  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Projects'>
+  const resume = useSelectedResume()
+  const entry = resume.entriesById[entryId] as EntryOf<'Projects'>
   const { form, setForm, handleChange, updateField, handleSubmit } = useEntryForm<'Projects'>(
     entry,
     onSubmit

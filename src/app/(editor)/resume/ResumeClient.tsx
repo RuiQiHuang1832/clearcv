@@ -58,7 +58,7 @@ export default function ResumeClient() {
 
         <Stack className="flex items-center gap-3">
           <Button onClick={handleNewResume} variant="outline">
-            New Resume
+            + New Resume
           </Button>
           <Button onClick={handleDownload}>Download</Button>
         </Stack>
