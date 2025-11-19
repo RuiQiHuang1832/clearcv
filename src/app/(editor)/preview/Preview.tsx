@@ -32,27 +32,32 @@ const templateComponents = {
 
 export default function Preview() {
   const { state } = useResume()
-  const main = state.entriesById['main']?.data as EntryOf<'Main'>['data']
+  const main = state.resumes[state.selectedResumeId].entriesById['main']
+    ?.data as EntryOf<'Main'>['data']
 
   // --- Derive ordered blocks & their data in display order ---
   const blocks = useMemo<ContentTitle[]>(
     () =>
-      state.blockOrder
-        .filter((id) => state.blocksById[id].title !== 'Main')
-        .map((id) => state.blocksById[id].title as ContentTitle),
-    [state.blockOrder, state.blocksById]
+      state.resumes[state.selectedResumeId].blockOrder
+        .filter((id) => state.resumes[state.selectedResumeId].blocksById[id].title !== 'Main')
+        .map((id) => state.resumes[state.selectedResumeId].blocksById[id].title as ContentTitle),
+    [
+      state.resumes, state.selectedResumeId,
+    ]
   )
-
+  console.log('IN PREVIEW')
   const data = useMemo(() => {
-    const entriesKeyed = state.blockOrder
-      .filter((id) => state.blocksById[id].title !== 'Main')
-      .map((id) => ({ [id]: state.blocksById[id].entryIds }))
+    const entriesKeyed = state.resumes[state.selectedResumeId].blockOrder
+      .filter((id) => state.resumes[state.selectedResumeId].blocksById[id].title !== 'Main')
+      .map((id) => ({ [id]: state.resumes[state.selectedResumeId].blocksById[id].entryIds }))
 
     return entriesKeyed.map((entry) => {
       const key = Object.keys(entry)[0]
-      return entry[key].map((eid) => state.entriesById[eid]?.data)
+      return entry[key].map((eid) => state.resumes[state.selectedResumeId].entriesById[eid]?.data)
     })
-  }, [state.blockOrder, state.blocksById, state.entriesById])
+  }, [
+    state.resumes, state.selectedResumeId,
+  ])
 
   // --- Layout constants ---
   const PAGE_BOUNDARY = 935 // px of page content area (not including Paper’s outer chrome)
@@ -237,9 +242,11 @@ export default function Preview() {
   }
   const handleTemplateLoad = useCallback(() => {
     // toast.success(`${state.templateId} loaded successfully!`)
-  }, [state.templateId])
+  }, [state.resumes[state.selectedResumeId].templateId])
 
-  const Template = state.templateId ? templateComponents[state.templateId as TemplateId] : null
+  const Template = state.resumes[state.selectedResumeId].templateId
+    ? templateComponents[state.resumes[state.selectedResumeId].templateId as TemplateId]
+    : null
   if (!Template) {
     return (
       <div className="p-4 text-center text-red-500">
@@ -278,7 +285,7 @@ export default function Preview() {
                 <TemplateWrapper onLoad={handleTemplateLoad}>
                   <Template
                     firstPage={i === 0}
-                    additionalFields={state?.additionalFields}
+                    additionalFields={state.resumes[state.selectedResumeId]?.additionalFields}
                     name={main?.name}
                     title={main?.title}
                     email={main?.email}

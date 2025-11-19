@@ -1,6 +1,7 @@
 'use client'
 import { type AdditionalFieldId } from '@/app/editor/data/fields'
 import {
+  type AppState,
   type BlockID,
   type Entry,
   type EntryID,
@@ -10,7 +11,7 @@ import {
 } from '@/app/editor/types'
 import React, { createContext, useContext, useEffect, useMemo, useReducer } from 'react'
 
-const STORAGE_KEY = 'clearcv-state-v2'
+const STORAGE_KEY = 'clearcv-state-v3'
 
 type Action =
   | { type: 'block/add'; payload: { id?: BlockID; component: string; title: string } }
@@ -33,13 +34,15 @@ type Action =
   | { type: 'main/addField'; payload: { fieldId: AdditionalFieldId } }
   | { type: 'main/removeField'; payload: { fieldId: AdditionalFieldId } }
   | { type: 'template/set'; payload: { templateId: TemplateId } }
+  | { type: 'resume/setTitle'; payload: { title: string } }
 
 // Simple unique ID generator
 const makeId = (): string => crypto?.randomUUID?.() ?? Math.random().toString(36).slice(2)
 
 const defaultBlockId = 'main'
 
-const initialState: ResumeState = {
+const initialResumeState: ResumeState = {
+  title: 'My Resume',
   blocksById: {
     main: {
       id: defaultBlockId,
@@ -57,16 +60,30 @@ const initialState: ResumeState = {
   additionalFields: [],
   templateId: 'Basic',
 }
+
+const initialAppState: AppState = {
+  resumes: {
+    resumeId1: initialResumeState,
+  },
+  selectedResumeId: 'resumeId1',
+}
+
 // Reducer function to handle state changes
-function reducer(state: ResumeState, action: Action): ResumeState {
+function reducer(state: AppState, action: Action): AppState {
   switch (action.type) {
     case 'block/add': {
-      const id = action.payload.id ?? makeId() // generate if not provided
-      if (state.blocksById[id]) return state // no-op if already exists
-      return {
-        ...state,
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
+
+      const id = action.payload.id ?? makeId()
+      if (resume.blocksById[id]) return state
+
+      const updatedResume = {
+        ...resume,
         blocksById: {
-          ...state.blocksById,
+          ...resume.blocksById,
           [id]: {
             id,
             component: action.payload.component,
@@ -74,48 +91,74 @@ function reducer(state: ResumeState, action: Action): ResumeState {
             entryIds: [],
           },
         },
-        blockOrder: [...state.blockOrder, id],
+        blockOrder: [...resume.blockOrder, id],
+      }
+
+      return {
+        ...state,
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
       }
     }
     case 'block/remove': {
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
       const { blockId } = action.payload
-      const block = state.blocksById[blockId]
+      const block = resume.blocksById[blockId]
       if (!block || blockId === 'main') return state
 
       // remove entries belonging to this block
-      const newEntries = { ...state.entriesById }
+      const newEntries = { ...resume.entriesById }
       for (const eid of block.entryIds) delete newEntries[eid]
-      // [keyToRemove, ...rest] = obj;
-      // Then you can use rest which will be the original object without the keyToRemove
-      const { [blockId]: _, ...restBlocks } = state.blocksById
+
+      const { [blockId]: _, ...restBlocks } = resume.blocksById
+
+      const updatedResume = {
+        ...resume,
+        blocksById: restBlocks,
+        entriesById: newEntries,
+        blockOrder: resume.blockOrder.filter((id) => id !== blockId),
+        selectedEntryId:
+          resume.selectedEntryId && block.entryIds.includes(resume.selectedEntryId)
+            ? null
+            : resume.selectedEntryId,
+      }
 
       return {
         ...state,
-        blocksById: restBlocks,
-        entriesById: newEntries,
-        blockOrder: state.blockOrder.filter((id) => id !== blockId),
-        selectedEntryId:
-          state.selectedEntryId && block.entryIds.includes(state.selectedEntryId)
-            ? null
-            : state.selectedEntryId,
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
       }
     }
+
     case 'entry/add': {
-      const id = action.payload.entryId ?? makeId() // generate if not provided
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
+      const id = action.payload.entryId ?? makeId()
       const { blockId, component } = action.payload
-      const block = state.blocksById[blockId]
-      if (state.entriesById[id]) return state // no-op if already exists
-      return {
-        ...state,
+      const block = resume.blocksById[blockId]
+
+      if (resume.entriesById[id]) return state
+
+      const updatedResume = {
+        ...resume,
         blocksById: {
-          ...state.blocksById,
+          ...resume.blocksById,
           [blockId]: {
             ...block,
             entryIds: [...block.entryIds, id],
           },
         },
         entriesById: {
-          ...state.entriesById,
+          ...resume.entriesById,
           [id]: {
             id,
             blockId,
@@ -124,81 +167,192 @@ function reducer(state: ResumeState, action: Action): ResumeState {
           },
         },
       }
-    }
-    case 'entry/select': {
-      const { entryId, blockId } = action.payload
 
       return {
         ...state,
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
+      }
+    }
+
+    case 'entry/select': {
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
+      const { entryId, blockId } = action.payload
+
+      const updatedResume = {
+        ...resume,
         selectedEntryId: entryId,
         selectedBlockId: blockId,
       }
-    }
-    case 'entry/remove': {
-      const { blockId, entryId } = action.payload
-      const block = state.blocksById[blockId]
-      if (!block) return state
-
-      // remove entries belonging to this block
-      const { [entryId]: _, ...restEntries } = state.entriesById
 
       return {
         ...state,
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
+      }
+    }
+
+    case 'entry/remove': {
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
+      const { blockId, entryId } = action.payload
+      const block = resume.blocksById[blockId]
+      if (!block) return state
+
+      const { [entryId]: _, ...restEntries } = resume.entriesById
+
+      const updatedResume = {
+        ...resume,
         blocksById: {
-          ...state.blocksById,
+          ...resume.blocksById,
           [blockId]: {
             ...block,
-            entryIds: block.entryIds.filter((id) => id !== action.payload.entryId),
+            entryIds: block.entryIds.filter((id) => id !== entryId),
           },
         },
         entriesById: restEntries,
         selectedEntryId: null,
         selectedBlockId: null,
       }
-    }
-    case 'entry/update': {
-      const { entryId, changes } = action.payload
+
       return {
         ...state,
-        entriesById: {
-          ...state.entriesById,
-          [entryId]: { ...state.entriesById[entryId], ...changes } as Entry,
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
         },
       }
     }
+    case 'entry/update': {
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
+      const { entryId, changes } = action.payload
+
+      const updatedResume = {
+        ...resume,
+        entriesById: {
+          ...resume.entriesById,
+          [entryId]: {
+            ...resume.entriesById[entryId],
+            ...changes,
+          } as Entry,
+        },
+      }
+
+      return {
+        ...state,
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
+      }
+    }
+
     case 'main/addField': {
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
       const { fieldId } = action.payload
-      if (state.additionalFields?.includes(fieldId)) return state
+      if (resume.additionalFields?.includes(fieldId)) return state
+
+      const updatedResume = {
+        ...resume,
+        additionalFields: [...(resume.additionalFields ?? []), fieldId],
+      }
+
       return {
         ...state,
-        additionalFields: [...(state.additionalFields ?? []), fieldId],
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
       }
     }
+
     case 'main/removeField': {
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
       const { fieldId } = action.payload
+
+      const updatedResume = {
+        ...resume,
+        additionalFields: (resume.additionalFields ?? []).filter((id) => id !== fieldId),
+      }
+
       return {
         ...state,
-        additionalFields: [...(state.additionalFields ?? []).filter((id) => id !== fieldId)],
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
       }
     }
+
     case 'template/set': {
-      return { ...state, templateId: action.payload.templateId }
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+
+      const resume = state.resumes[resumeId]
+
+      const updatedResume = {
+        ...resume,
+        templateId: action.payload.templateId,
+      }
+
+      return {
+        ...state,
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
+      }
     }
+    case 'resume/setTitle': {
+      const resumeId = state.selectedResumeId
+      if (!resumeId) return state
+      const resume = state.resumes[resumeId]
+
+      const updatedResume = {
+        ...resume,
+        title: action.payload.title,
+      }
+
+      return {
+        ...state,
+        resumes: {
+          ...state.resumes,
+          [resumeId]: updatedResume,
+        },
+      }
+    }
+
     default:
       return state
   }
 }
 // Create context
-const ResumeCtx = createContext<{ state: ResumeState; dispatch: React.Dispatch<Action> } | null>(
-  null
-)
+const ResumeCtx = createContext<{ state: AppState; dispatch: React.Dispatch<Action> } | null>(null)
 
 // Provider component
 export function ResumeProvider({ children }: { children: React.ReactNode }) {
-  const [state, dispatch] = useReducer(reducer, initialState, (base) => {
+  const [state, dispatch] = useReducer(reducer, initialAppState, (base) => {
     try {
       const raw = localStorage.getItem(STORAGE_KEY)
-      return raw ? (JSON.parse(raw) as ResumeState) : base
+      return raw ? (JSON.parse(raw) as AppState) : base
     } catch {
       return base
     }

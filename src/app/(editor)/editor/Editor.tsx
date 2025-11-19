@@ -59,7 +59,8 @@ export default function Editor() {
     ? componentMap[currentComponent as keyof typeof componentMap]
     : null
 
-  const main = state.entriesById['main']?.data as EntryOf<'Main'>['data']
+  const main = state.resumes[state.selectedResumeId].entriesById['main']
+    ?.data as EntryOf<'Main'>['data']
 
   const [isPending, startTransition] = useTransition()
 
@@ -67,7 +68,10 @@ export default function Editor() {
     return (
       <Suspense fallback={<EntrySkeleton />}>
         <Stack>
-          <ContentEditor entryId={state.selectedEntryId!} onSubmit={handleSave}>
+          <ContentEditor
+            entryId={state.resumes[state.selectedResumeId].selectedEntryId!}
+            onSubmit={handleSave}
+          >
             <Stack className="w-full mt-5" justify="end">
               <Button type="submit" variant="outline">
                 {isPending && <AiOutlineLoading3Quarters className="mr-2 h-4 w-4 animate-spin" />}
@@ -78,7 +82,12 @@ export default function Editor() {
                   trigger="Delete"
                   title="Delete Entry"
                   description="Are you sure you want to delete this entry? You can no longer recover this once deleted."
-                  onAction={() => handleRemoveEntry(state.selectedBlockId!, state.selectedEntryId!)}
+                  onAction={() =>
+                    handleRemoveEntry(
+                      state.resumes[state.selectedResumeId].selectedBlockId!,
+                      state.resumes[state.selectedResumeId].selectedEntryId!
+                    )
+                  }
                   onActionTitle="Delete"
                 ></AlertD>
               )}
@@ -126,8 +135,8 @@ export default function Editor() {
         </CardContent>
       </Card>
       <Accordion type="single" collapsible className="w-full space-y-5">
-        {state.blockOrder.map((blockId) => {
-          const block = state.blocksById[blockId]
+        {state.resumes[state.selectedResumeId].blockOrder.map((blockId) => {
+          const block = state.resumes[state.selectedResumeId].blocksById[blockId]
           const item = contents.find((c) => c.component === block.component)
           if (!item) return null
           return (

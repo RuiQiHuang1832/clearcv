@@ -7,6 +7,11 @@ export type EntryID = string
 export type Entry = BaseEntry & EntryData
 export type TemplateId = 'Basic' | 'Classic' | 'Modern' | 'Professional' | 'Minimalist' | 'Creative'
 
+export interface AppState {
+  resumes: Record<string, ResumeState>
+  selectedResumeId: string 
+}
+
 export interface BaseEntry {
   id?: EntryID // optional because it will be generated if empty
   blockId: BlockID
@@ -21,6 +26,7 @@ export interface Block {
 }
 
 export interface ResumeState {
+  title: string;
   blocksById: Record<BlockID, Block>
   entriesById: Record<EntryID, Entry> // stores all entries
   blockOrder: BlockID[] // overall order of blocks

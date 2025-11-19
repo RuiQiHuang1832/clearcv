@@ -19,7 +19,7 @@ export default function Block({ blockId, title, icon, onEntryClick, component }:
   const { state, dispatch } = useResume()
 
   function renderEntries(entryId: EntryID) {
-    const entry = state.entriesById[entryId]
+    const entry = state.resumes[state.selectedResumeId].entriesById[entryId]
     if (!entry) return null
     switch (entry.type) {
       case 'Profile':
@@ -57,10 +57,10 @@ export default function Block({ blockId, title, icon, onEntryClick, component }:
         </Stack>
       </AccordionTrigger>
       <AccordionContent className="flex flex-col text-balance px-6 pb-0  divide-y divide-border">
-        {state.blocksById[blockId].entryIds.length == 0 ? (
+        {state.resumes[state.selectedResumeId].blocksById[blockId].entryIds.length == 0 ? (
           <div className="border-0">Add an entry to get started!</div>
         ) : (
-          state.blocksById[blockId].entryIds.map((entryId) => (
+          state.resumes[state.selectedResumeId].blocksById[blockId].entryIds.map((entryId) => (
             <div
               key={entryId}
               onClick={() => onEntryClick(blockId, entryId)}

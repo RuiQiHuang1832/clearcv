@@ -16,7 +16,7 @@ import { type ContentProps } from './types'
 
 export default function Profile({ children, entryId, onSubmit }: ContentProps) {
   const { state } = useResume()
-  const entry = state.entriesById[entryId] as EntryOf<'Profile'>
+  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Profile'>
   const { form, setForm, handleSubmit } = useEntryForm<'Profile'>(entry, onSubmit)
 
   return (

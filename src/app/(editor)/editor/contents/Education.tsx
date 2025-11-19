@@ -10,7 +10,7 @@ import { Stack } from '@/components/ui/stack'
 import { type ContentProps } from './types'
 export default function Education({ children, entryId, onSubmit }: ContentProps) {
   const { state } = useResume()
-  const entry = state.entriesById[entryId] as EntryOf<'Education'>
+  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Education'>
   const { form, setForm, handleChange, updateField, handleSubmit } = useEntryForm<'Education'>(
     entry,
     onSubmit

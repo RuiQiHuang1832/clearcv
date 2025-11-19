@@ -10,7 +10,7 @@ import { type ContentProps } from './types'
 
 export default function Skills({ children, entryId, onSubmit }: ContentProps) {
   const { state } = useResume()
-  const entry = state.entriesById[entryId] as EntryOf<'Skills'>
+  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Skills'>
   const { form, setForm, handleChange, handleSubmit } = useEntryForm<'Skills'>(entry, onSubmit)
   return (
     <Card className="w-full">

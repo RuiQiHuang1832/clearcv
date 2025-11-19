@@ -11,7 +11,7 @@ import { useEntryForm } from '@/app/editor/hooks/useEntryForm'
 
 export default function Projects({ children, entryId, onSubmit }: ContentProps) {
   const { state } = useResume()
-  const entry = state.entriesById[entryId] as EntryOf<'Projects'>
+  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Projects'>
   const { form, setForm, handleChange, updateField, handleSubmit } = useEntryForm<'Projects'>(
     entry,
     onSubmit

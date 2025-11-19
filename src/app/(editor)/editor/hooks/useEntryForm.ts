@@ -12,9 +12,12 @@ export function useEntryForm<T extends EntryType>(entry: EntryOf<T>, onSubmit: (
 
   useEffect(() => {
     const changes = { ...entry, data: debouncedForm }
-    dispatch({ type: 'entry/update', payload: { entryId: state.selectedEntryId!, changes } })
+    dispatch({
+      type: 'entry/update',
+      payload: { entryId: state.resumes[state.selectedResumeId].selectedEntryId!, changes },
+    })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedForm, state.selectedEntryId])
+  }, [debouncedForm, state.resumes[state.selectedResumeId].selectedEntryId])
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const latest = { ...form, [e.target.id]: e.target.value }

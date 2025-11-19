@@ -14,10 +14,10 @@ import { type ContentProps, type Field } from './types'
 export default function Main({ children, entryId, onSubmit }: ContentProps) {
 
   const { state, dispatch } = useResume()
-  const fieldsInState = state.additionalFields ?? []
+  const fieldsInState = state.resumes[state.selectedResumeId].additionalFields ?? []
   const [fields, setFields] = useState<Field[]>([...requiredFields, ...additionalFields.filter((field) => fieldsInState.includes(field.id))])
 
-  const entry = state.entriesById[entryId] as EntryOf<'Main'>
+  const entry = state.resumes[state.selectedResumeId].entriesById[entryId] as EntryOf<'Main'>
   const { form, handleChange, handleSubmit } = useEntryForm<'Main'>(
     entry,
     onSubmit
